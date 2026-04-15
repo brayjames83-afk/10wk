@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="10wk Plan">
+  <meta name="theme-color" content="#0a0e1a">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10-Week Transformation Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --charcoal: #151515;
+    --dark: #1e1e1e;
+    --mid: #2a2a2a;
+    --border: #333;
+    --fire: #e8521a;
+    --fire-dim: #b03d10;
+    --amber: #f0a500;
+    --ice: #4ab8d4;
+    --rose: #d4547a;
+    --rose-dim: #a03a5a;
+    --text: #e8e4dc;
+    --muted: #888;
+    --light: #c8c4bc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--black); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.6; }
+
+  .hero {
+    background: linear-gradient(135deg, #0a0a0a 0%, #1a0d07 50%, #0a0a0a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 50px 40px 40px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -40px; right: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(232,82,26,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-tag { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--fire); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 12px; }
+  .hero h1 { font-family: 'Bebas Neue', sans-serif; font-size: clamp(48px, 9vw, 88px); line-height: 0.9; letter-spacing: 2px; margin-bottom: 18px; }
+  .hero h1 span { color: var(--fire); }
+  .hero-stats { display: flex; gap: 32px; flex-wrap: wrap; }
+  .stat { display: flex; flex-direction: column; gap: 3px; }
+  .stat-val { font-family: 'Bebas Neue', sans-serif; font-size: 32px; color: var(--fire); line-height: 1; }
+  .stat-val.rose { color: var(--rose); }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .stat-divider { width: 1px; background: var(--border); align-self: stretch; margin: 0 8px; }
+
+  /* TOP-LEVEL TABS */
+  .person-tabs { background: #111; border-bottom: 2px solid var(--border); padding: 0 40px; display: flex; gap: 0; }
+  .person-tab { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-family: 'Bebas Neue', sans-serif; font-size: 20px; letter-spacing: 2px; padding: 14px 24px 11px; cursor: pointer; transition: all 0.2s; margin-bottom: -2px; }
+  .person-tab:hover { color: var(--text); }
+  .person-tab.active-james { color: var(--fire); border-bottom-color: var(--fire); }
+  .person-tab.active-laura { color: var(--rose); border-bottom-color: var(--rose); }
+
+  /* SUB NAV */
+  .nav { background: var(--charcoal); border-bottom: 1px solid var(--border); padding: 0 40px; display: flex; gap: 0; overflow-x: auto; position: sticky; top: 0; z-index: 100; }
+  .nav button { background: none; border: none; border-bottom: 3px solid transparent; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; padding: 16px 18px 13px; cursor: pointer; white-space: nowrap; transition: all 0.2s; }
+  .nav button:hover { color: var(--text); }
+  .nav button.active { color: var(--fire); border-bottom-color: var(--fire); }
+  .nav.laura-nav button.active { color: var(--rose); border-bottom-color: var(--rose); }
+
+  .person-panel { display: none; }
+  .person-panel.active { display: block; }
+
+  .section { display: none; padding: 40px; max-width: 1200px; margin: 0 auto; }
+  .section.active { display: block; }
+
+  .section-header { display: flex; align-items: baseline; gap: 16px; margin-bottom: 28px; padding-bottom: 14px; border-bottom: 1px solid var(--border); }
+  .section-title { font-family: 'Bebas Neue', sans-serif; font-size: 38px; letter-spacing: 1px; }
+  .section-sub { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; }
+
+  .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 18px; margin-bottom: 28px; }
+  .info-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; padding: 20px; }
+  .info-card h3 { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--fire); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .info-card.laura h3 { color: var(--rose); }
+  .info-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .info-card li { color: var(--light); font-size: 13px; padding-left: 16px; position: relative; }
+  .info-card li::before { content: '→'; position: absolute; left: 0; color: var(--fire); font-size: 11px; }
+  .info-card.laura li::before { color: var(--rose); }
+
+  .phase-block { background: var(--charcoal); border: 1px solid var(--border); border-left: 4px solid var(--fire); border-radius: 4px; padding: 22px; margin-bottom: 20px; }
+  .phase-block.phase-2 { border-left-color: var(--amber); }
+  .phase-block.phase-3 { border-left-color: var(--ice); }
+  .phase-title { font-family: 'Bebas Neue', sans-serif; font-size: 26px; margin-bottom: 3px; }
+  .phase-weeks { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 2px; margin-bottom: 12px; }
+  .phase-block p { color: var(--light); font-size: 13px; line-height: 1.7; }
+
+  .week-selector { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 24px; }
+  .week-btn { background: var(--mid); border: 1px solid var(--border); border-radius: 3px; color: var(--muted); font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 1px; padding: 7px 13px; cursor: pointer; transition: all 0.15s; }
+  .week-btn:hover { color: var(--text); border-color: var(--fire); }
+  .week-btn.active { background: var(--fire); border-color: var(--fire); color: #fff; }
+  .week-btn.active.rose-active { background: var(--rose); border-color: var(--rose); }
+
+  .week-content { display: none; }
+  .week-content.active { display: block; }
+
+  .days-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .day-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .day-header { background: var(--mid); padding: 11px 14px; display: flex; justify-content: space-between; align-items: center; }
+  .day-name { font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; }
+  .day-type { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--fire); letter-spacing: 2px; text-transform: uppercase; }
+  .day-type.rest { color: var(--muted); }
+  .day-type.run { color: var(--amber); }
+  .day-type.cycle { color: var(--ice); }
+  .day-type.swim { color: #7dd3e8; }
+  .day-type.pt { color: var(--rose); }
+  .day-body { padding: 14px; }
+  .day-body ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .day-body li { font-size: 12px; color: var(--light); padding-left: 14px; position: relative; line-height: 1.5; }
+  .day-body li::before { content: '·'; position: absolute; left: 0; color: var(--fire); font-weight: bold; }
+  .day-body .note { margin-top: 9px; font-family: 'DM Mono', monospace; font-size: 10px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 9px; line-height: 1.6; }
+  .rest-day { display: flex; align-items: center; justify-content: center; height: 70px; }
+  .rest-day span { color: var(--muted); font-size: 12px; font-style: italic; }
+
+  .meal-week-content { display: none; }
+  .meal-week-content.active { display: block; }
+  .calorie-banner { background: var(--mid); border: 1px solid var(--border); border-radius: 4px; padding: 14px 18px; margin-bottom: 18px; display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
+  .cal-item { display: flex; flex-direction: column; gap: 2px; }
+  .cal-val { font-family: 'Bebas Neue', sans-serif; font-size: 26px; color: var(--fire); line-height: 1; }
+  .cal-val.rose { color: var(--rose); }
+  .cal-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 2px; text-transform: uppercase; }
+  .meals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .meal-day-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; overflow: hidden; }
+  .meal-day-header { background: var(--mid); padding: 9px 14px; font-family: 'Bebas Neue', sans-serif; font-size: 17px; letter-spacing: 1px; display: flex; justify-content: space-between; align-items: center; }
+  .meal-day-header span { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--muted); letter-spacing: 1px; }
+  .meal-list { padding: 12px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .meal-label { font-family: 'DM Mono', monospace; font-size: 9px; color: var(--fire); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 2px; }
+  .meal-label.rose { color: var(--rose); }
+  .meal-desc { font-size: 12px; color: var(--light); line-height: 1.5; }
+
+  .shop-week-content { display: none; }
+  .shop-week-content.active { display: block; }
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .shop-cat { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; padding: 16px; }
+  .shop-cat h3 { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--fire); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 10px; }
+  .shop-cat ul { list-style: none; display: flex; flex-direction: column; gap: 5px; }
+  .shop-cat li { font-size: 12px; color: var(--light); display: flex; gap: 8px; align-items: flex-start; }
+  .shop-cat li::before { content: '☐'; color: var(--border); font-size: 14px; flex-shrink: 0; margin-top: -1px; }
+
+  .tips-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+  .tip-card { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; padding: 18px; }
+  .tip-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 20px; margin-bottom: 9px; color: var(--amber); }
+  .tip-card p, .tip-card li { font-size: 13px; color: var(--light); line-height: 1.7; }
+  .tip-card ul { list-style: none; display: flex; flex-direction: column; gap: 5px; padding: 0; }
+  .tip-card li { padding-left: 16px; position: relative; }
+  .tip-card li::before { content: '→'; position: absolute; left: 0; color: var(--fire); font-size: 11px; }
+
+  /* Laura schedule card */
+  .laura-schedule { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-bottom: 28px; }
+  .laura-day-chip { background: var(--charcoal); border: 1px solid var(--border); border-radius: 4px; padding: 14px; text-align: center; }
+  .laura-day-chip .ldc-day { font-family: 'Bebas Neue', sans-serif; font-size: 20px; margin-bottom: 4px; }
+  .laura-day-chip .ldc-session { font-family: 'DM Mono', monospace; font-size: 9px; letter-spacing: 2px; color: var(--rose); text-transform: uppercase; }
+  .laura-day-chip .ldc-session.rest { color: var(--muted); }
+
+  table { width: 100%; border-collapse: collapse; margin-bottom: 22px; }
+  th { background: var(--mid); font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--fire); padding: 11px 14px; text-align: left; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--light); }
+  tr:hover td { background: var(--charcoal); }
+
+  @media (max-width: 600px) {
+    .hero, .nav, .section, .person-tabs { padding-left: 20px; padding-right: 20px; }
+    .hero h1 { font-size: 44px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-tag">Family Transformation Protocol · 10 Weeks</div>
+  <h1>10 WEEK<br><span>SHRED</span><br>CYCLE</h1>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-val">James</div><div class="stat-label">52–53 min 10k</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-val rose">Laura</div><div class="stat-label">Sub-30 min 5k</div></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><div class="stat-val">10</div><div class="stat-label">Weeks</div></div>
+    <div class="stat"><div class="stat-val">5×</div><div class="stat-label">Days Active</div></div>
+  </div>
+</div>
+
+<!-- PERSON TABS -->
+<div class="person-tabs">
+  <button class="person-tab active-james" onclick="showPerson('james', this)">James</button>
+  <button class="person-tab" onclick="showPerson('laura', this)">Laura</button>
+</div>
+
+<!-- ═══════════════════ JAMES PANEL ═══════════════════ -->
+<div id="james-panel" class="person-panel active">
+  <nav class="nav" id="james-nav">
+    <button class="active" onclick="showTab('james','overview',this)">Overview</button>
+    <button onclick="showTab('james','training',this)">Training</button>
+    <button onclick="showTab('james','meals',this)">Meal Plan</button>
+    <button onclick="showTab('james','shopping',this)">Shopping</button>
+    <button onclick="showTab('james','nutrition',this)">Nutrition Guide</button>
+  </nav>
+
+  <div id="james-overview" class="section active">
+    <div class="section-header"><div class="section-title">The Plan</div><div class="section-sub">Structure · Phases · Goals</div></div>
+    <div class="overview-grid">
+      <div class="info-card">
+        <h3>Your Numbers</h3>
+        <ul>
+          <li>Start: 92kg → Target: 82kg</li>
+          <li>Deficit: ~750–1,000 kcal/day</li>
+          <li>Daily calories: ~1,950–2,100 kcal</li>
+          <li>Protein: 185–200g/day</li>
+          <li>Rate: ~1kg/week</li>
+          <li>Weigh Monday morning, same conditions</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Training Mix</h3>
+        <ul>
+          <li>2× CrossFit / strength sessions</li>
+          <li>1× running session</li>
+          <li>1× cycling session</li>
+          <li>1× swim or active recovery</li>
+          <li>2× full rest days</li>
+          <li>Intensity builds each phase</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Nutrition Stack</h3>
+        <ul>
+          <li>Meat + fish (no salmon) as primary protein</li>
+          <li>2× protein shakes per day</li>
+          <li>Mixed breakfasts — oats + alternatives</li>
+          <li>Carbs timed around workouts</li>
+          <li>No refined sugars or alcohol</li>
+          <li>2.5–3L water minimum daily</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3>Key Rules</h3>
+        <ul>
+          <li>Eat within 30–45 min post-workout</li>
+          <li>Protein shake = meal replacement if rushed</li>
+          <li>Sleep 7–9 hours — critical for fat loss</li>
+          <li>Prep Sunday + Wednesday evenings</li>
+          <li>Track in MyFitnessPal for first 3 weeks</li>
+          <li>No alcohol for the full 10 weeks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="phase-block">
+      <div class="phase-title">Phase 1 — Ignition</div>
+      <div class="phase-weeks">WEEKS 1–3</div>
+      <p>Build the habit. Establish your training baseline, clean up nutrition, and get your body adapting. CrossFit sessions are moderate intensity — focus on form over load. Running is zone 2 (conversational pace). Expect 1–1.2kg loss per week as glycogen drops and early fat loss kicks in.</p>
+    </div>
+    <div class="phase-block phase-2">
+      <div class="phase-title">Phase 2 — Acceleration</div>
+      <div class="phase-weeks">WEEKS 4–7</div>
+      <p>Increase training intensity and volume. CrossFit loads increase, running adds tempo work, cycling gets longer. Carb timing becomes more strategic. Week 7 is a deliberate deload — don't skip it. Target 0.8–1kg loss per week.</p>
+    </div>
+    <div class="phase-block phase-3">
+      <div class="phase-title">Phase 3 — Finish Line</div>
+      <div class="phase-weeks">WEEKS 8–10</div>
+      <p>Final push. Peak training intensity across all disciplines. Nutrition tightens slightly on rest days. Week 10 ends with Murph and a swim time trial benchmark. Arrive at week 10 leaner, stronger, and with habits that stick.</p>
+    </div>
+
+    <div class="section-header" style="margin-top:36px"><div class="section-title">Weekly Template</div></div>
+    <table>
+      <thead><tr><th>Day</th><th>Focus</th><th>Duration</th></tr></thead>
+      <tbody>
+        <tr><td>Monday</td><td>CrossFit / Strength</td><td>60–75 min</td></tr>
+        <tr><td>Tuesday</td><td>Running</td><td>40–60 min</td></tr>
+        <tr><td>Wednesday</td><td>CrossFit / Strength</td><td>60–75 min</td></tr>
+        <tr><td>Thursday</td><td>REST</td><td>Walk / stretch</td></tr>
+        <tr><td>Friday</td><td>Cycling</td><td>45–75 min</td></tr>
+        <tr><td>Saturday</td><td>Swim / Active Recovery</td><td>30–45 min</td></tr>
+        <tr><td>Sunday</td><td>REST + Meal Prep</td><td>Full rest</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div id="james-training" class="section">
+    <div class="section-header"><div class="section-title">Training Cycle</div><div class="section-sub">10 Weeks · 5 Days Active</div></div>
+    <div class="week-selector" id="james-training-weeks"></div>
+    <div id="james-training-panels"></div>
+  </div>
+
+  <div id="james-meals" class="section">
+    <div class="section-header"><div class="section-title">Family Meal Plan (James view)</div><div class="section-sub">Everyone eats the same meal each day · James ~2,000 kcal / 185–200g protein · portions scaled per person · no turkey mince · no salmon · no pork · <a href="recipe-book.html" style="color:#ffb648">📖 Open Recipe Book</a></div></div>
+    <div class="week-selector" id="james-meal-weeks"></div>
+    <div id="james-meal-panels"></div>
+  </div>
+
+  <div id="james-shopping" class="section">
+    <div class="section-header"><div class="section-title">Shopping Lists</div><div class="section-sub">10 Weekly Lists · Order Sunday · Deliver Monday · Fresh Every Week</div></div>
+    <div class="week-selector" id="james-shop-weeks"></div>
+    <div id="james-shop-panels"></div>
+  </div>
+
+  <div id="james-nutrition" class="section">
+    <div class="section-header"><div class="section-title">Nutrition Guide</div><div class="section-sub">Rules · Timing · Supplements</div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><h3>Calorie & Macro Targets</h3><ul>
+        <li>~1,950–2,100 kcal daily</li><li>Protein: 185–200g (2g per kg bodyweight)</li>
+        <li>Carbs: 150–180g (higher on training days)</li><li>Fat: 60–75g</li>
+        <li>Rest days: drop carbs to ~100g, keep protein same</li>
+        <li>Track in MyFitnessPal for first 3 weeks</li>
+      </ul></div>
+      <div class="tip-card"><h3>Breakfast Strategy</h3><ul>
+        <li>Training days: oats OR protein pancakes — you need the carbs</li>
+        <li>Rest days: eggs-based — omelette, scrambled, no carb side</li>
+        <li>Rushed mornings: Greek yoghurt + whey stirred in + banana</li>
+        <li>Never skip breakfast — skipping leads to overeating later</li>
+        <li>50g oats = ~180 kcal, slow release — ideal pre-CrossFit</li>
+        <li>Protein pancakes: 2 eggs + 1 scoop whey + banana, 5 min</li>
+      </ul></div>
+      <div class="tip-card"><h3>Protein Shake Protocol</h3><ul>
+        <li>Shake 1: morning / pre-workout</li><li>Shake 2: within 30 min post-workout</li>
+        <li>Whey isolate — 25–30g protein per shake, water only</li>
+        <li>Add creatine monohydrate (5g) to post-workout shake</li>
+        <li>Non-training days: timing flexible, still hit both shakes</li>
+      </ul></div>
+      <div class="tip-card"><h3>Best Protein Sources</h3><ul>
+        <li>Chicken breast 200g — ~50g protein</li><li>Lean beef mince 150g — ~35g protein</li>
+        <li>Sirloin steak 200g — ~45g protein</li><li>Cod / haddock 200g — ~42g protein</li>
+        <li>Tuna steak 180g — ~40g protein</li><li>King prawns 150g — ~28g protein, very low cal</li>
+        <li>Turkey mince — lean, versatile</li><li>Eggs — 6g each</li>
+      </ul></div>
+      <div class="tip-card"><h3>Supplements Stack</h3><ul>
+        <li>Whey isolate — 2× daily</li><li>Creatine monohydrate — 5g daily</li>
+        <li>Omega-3 fish oil — 2–3g daily</li><li>Vitamin D3 — 2,000–4,000 IU</li>
+        <li>Magnesium glycinate — 300mg before bed</li>
+        <li>Caffeine / pre-workout optional before heavy sessions</li>
+      </ul></div>
+      <div class="tip-card"><h3>Hydration & Sleep</h3><ul>
+        <li>2.5–3.5L water daily minimum</li><li>Add 500ml per 60 min training</li>
+        <li>Electrolytes on long cycling / run days</li>
+        <li>Black coffee and green tea — fine, no sugar</li>
+        <li>Zero alcohol — blocks fat oxidation for 24–48hrs</li>
+        <li>Sleep 7–9 hours — non-negotiable for fat loss hormones</li>
+      </ul></div>
+    </div>
+    <div class="section-header" style="margin-top:36px"><div class="section-title">What To Avoid</div></div>
+    <table>
+      <thead><tr><th>Food / Habit</th><th>Why It Hurts</th><th>Replace With</th></tr></thead>
+      <tbody>
+        <tr><td>Alcohol</td><td>Halts fat oxidation 24–48hrs, wrecks sleep</td><td>Sparkling water + lime</td></tr>
+        <tr><td>Takeaways</td><td>Hidden oils, often 2× the calories you think</td><td>Batch-prepped meals</td></tr>
+        <tr><td>Fruit juice</td><td>Liquid sugar, no fibre, spikes insulin</td><td>Whole fruit or water</td></tr>
+        <tr><td>Skipping meals</td><td>Triggers muscle catabolism, slows metabolism</td><td>Shake + apple if rushed</td></tr>
+        <tr><td>Training fasted (heavy)</td><td>Compromised performance + more muscle breakdown</td><td>Shake 45 min before</td></tr>
+        <tr><td>White bread / white rice</td><td>Fast-digesting, hunger returns quickly</td><td>Oats, sweet potato, brown rice</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- ═══════════════════ LAURA PANEL ═══════════════════ -->
+<div id="laura-panel" class="person-panel">
+  <nav class="nav laura-nav" id="laura-nav">
+    <button class="active" onclick="showTab('laura','overview',this)">Overview</button>
+    <button onclick="showTab('laura','training',this)">Training</button>
+    <button onclick="showTab('laura','meals',this)">Meal Plan</button>
+    <button onclick="showTab('laura','nutrition',this)">Nutrition Guide</button>
+  </nav>
+
+  <div id="laura-overview" class="section active">
+    <div class="section-header"><div class="section-title">Laura's Plan</div><div class="section-sub">PT · CrossFit · Running · 10 Weeks</div></div>
+
+    <div class="overview-grid">
+      <div class="info-card laura">
+        <h3>Laura's Numbers</h3>
+        <ul>
+          <li>Goal: body recomposition + fitness</li>
+          <li>Daily calories: ~1,800 kcal</li>
+          <li>Protein: 115–120g/day</li>
+          <li>Carbs: 175–180g (higher on training days)</li>
+          <li>Fat: 65–66g</li>
+          <li>Fibre: 30g minimum daily</li>
+        </ul>
+      </div>
+      <div class="info-card laura">
+        <h3>Weekly Schedule</h3>
+        <ul>
+          <li>Monday PM — Personal Trainer</li>
+          <li>Tuesday PM — CrossFit class</li>
+          <li>Wednesday — Rest</li>
+          <li>Thursday PM — CrossFit class</li>
+          <li>Friday — CrossFit class</li>
+          <li>Saturday / Sunday — Running + rest</li>
+        </ul>
+      </div>
+      <div class="info-card laura">
+        <h3>Nutrition Approach</h3>
+        <ul>
+          <li>1,800 kcal — mild deficit for gentle recomposition</li>
+          <li>Whole foods first — diverse ingredients across the week</li>
+          <li>30g fibre daily via oats, chia, lentils, chickpeas, veg</li>
+          <li>Protein balls every evening as sweet treat</li>
+          <li>Tue/Wed/Thu meals fully prepped in advance</li>
+          <li>Family dinners Mon, Wed, Fri + weekends — Isla & Hugo eat same</li>
+        </ul>
+      </div>
+      <div class="info-card laura">
+        <h3>Key Rules</h3>
+        <ul>
+          <li>Breakfast by 8:30am on PT day — 90 min before 10am session</li>
+          <li>Tue/Wed/Thu — all meals prepped Sunday + Tuesday evenings</li>
+          <li>Post-session shake within 30 min every time</li>
+          <li>Protein balls made Sunday + Wednesday — 2 per night as sweet treat</li>
+          <li>Family dinners: cook one meal, everyone eats together</li>
+          <li>Isla (5) + Hugo (2) eat same dinner — mild seasoning for Hugo</li>
+          <li>Running is easy Zone 2 @ ~5:45–6:15/km — don't race it</li>
+          <li>2L water minimum daily</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="section-header" style="margin-top:8px"><div class="section-title">Laura's Weekly Structure</div></div>
+    <div class="laura-schedule">
+      <div class="laura-day-chip"><div class="ldc-day">MON</div><div class="ldc-session">PT Session</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">TUE</div><div class="ldc-session">CrossFit PM</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">WED</div><div class="ldc-session">Rest / Swim opt.</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">THU</div><div class="ldc-session">CrossFit PM</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">FRI</div><div class="ldc-session">CrossFit</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">SAT</div><div class="ldc-session">Run ~5:50/km easy</div></div>
+      <div class="laura-day-chip"><div class="ldc-day">SUN</div><div class="ldc-session rest">Rest / Swim opt.</div></div>
+    </div>
+
+    <div class="phase-block" style="border-left-color:var(--rose)">
+      <div class="phase-title">Phase 1 — Weeks 1–3</div>
+      <div class="phase-weeks">FOUNDATION</div>
+      <p>Get the nutrition consistent. PT sessions set the individual programme — trust your trainer on load and progression. CrossFit WODs are coached — scale appropriately, especially in the first two weeks. Running is easy zone 2 only on Saturday. Aim to nail the eating pattern before worrying about performance.</p>
+    </div>
+    <div class="phase-block phase-2" style="border-left-color:var(--rose)">
+      <div class="phase-title">Phase 2 — Weeks 4–7</div>
+      <div class="phase-weeks">BUILD</div>
+      <p>Nutrition is now habit. Push harder in CrossFit classes — go for prescribed weights where possible. Running distance increases slightly. PT sessions should be progressing load every 1–2 weeks. Stay consistent on the higher-protein eating pattern — this is where body composition changes become visible.</p>
+    </div>
+    <div class="phase-block phase-3" style="border-left-color:var(--rose)">
+      <div class="phase-title">Phase 3 — Weeks 8–10</div>
+      <div class="phase-weeks">FINISH</div>
+      <p>Final 3 weeks. Hit every session. Don't miss a CrossFit class. PT workload should be at its peak. Running can extend to 30–35 min if feeling strong. Tighten the rest-day nutrition. Arrive at week 10 having built a genuinely sustainable fitness habit.</p>
+    </div>
+  </div>
+
+  <div id="laura-training" class="section">
+    <div class="section-header"><div class="section-title">Laura — Training</div><div class="section-sub">PT + CrossFit Gym · WODs Set by Box</div></div>
+    <div style="background:var(--charcoal);border:1px solid var(--border);border-left:4px solid var(--rose);border-radius:4px;padding:20px;margin-bottom:24px">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;color:var(--rose);letter-spacing:3px;margin-bottom:8px">NOTE ON WODs</div>
+      <p style="color:var(--light);font-size:13px;line-height:1.7">Laura's CrossFit workouts are programmed by the gym — this plan doesn't prescribe specific WODs for those sessions. Instead, the weekly view shows structure, intent, and guidance notes for each session type. Show up, follow the box programming, scale intelligently, and push hard.</p>
+    </div>
+    <div class="week-selector" id="laura-training-weeks"></div>
+    <div id="laura-training-panels"></div>
+  </div>
+
+  <div id="laura-meals" class="section">
+    <div class="section-header"><div class="section-title">Family Meal Plan (Laura view)</div><div class="section-sub">Same meals as James · Laura ~1,800 kcal / 115–120g protein / 30g+ fibre · portions scaled per person · authentic Greek yoghurt (TOTAL/Fage 5%)</div></div>
+    <div class="week-selector" id="laura-meal-weeks"></div>
+    <div id="laura-meal-panels"></div>
+  </div>
+
+  <div id="laura-nutrition" class="section">
+    <div class="section-header"><div class="section-title">Laura — Nutrition Guide</div><div class="section-sub">Fuelling for PT + CrossFit</div></div>
+    <div class="tips-grid">
+      <div class="tip-card"><h3>Daily Targets</h3><ul>
+        <li>~1,800 kcal total — mild deficit for gentle recomposition</li>
+        <li>Protein: 115–120g (~2g per kg bodyweight)</li>
+        <li>Carbs: 175–180g on training days</li>
+        <li>Carbs: ~140g on rest days (Wednesday, Sunday)</li>
+        <li>Fat: 65–66g</li>
+        <li>Fibre: 30g minimum — non-negotiable</li>
+      </ul></div>
+      <div class="tip-card"><h3>Hitting 30g Fibre Daily</h3><ul>
+        <li>Chia seeds (1 tbsp) — 4g fibre</li>
+        <li>Oats (40g) — 3g fibre</li>
+        <li>Lentils (80g cooked) — 6g fibre</li>
+        <li>Chickpeas (80g) — 6g fibre</li>
+        <li>Avocado (½) — 5g fibre</li>
+        <li>Broccoli (100g) — 3g fibre</li>
+        <li>Black beans (80g) — 7g fibre</li>
+        <li>Ground flaxseed (1 tbsp) — 3g fibre</li>
+        <li>Overnight oats + chia = ~7g fibre before 8am</li>
+      </ul></div>
+      <div class="tip-card"><h3>Protein Balls Recipe</h3><ul>
+        <li>Base: 80g oats + 2 scoops whey + 3 tbsp peanut butter + 2 tbsp chia seeds</li>
+        <li>Bind: 2–3 tbsp oat milk or honey to hold together</li>
+        <li>Roll into 12 balls — 2 per night = 6 nights of treats</li>
+        <li>Per 2 balls: ~160 kcal, 14g protein, 8g fibre</li>
+        <li>Batch Sunday + Wednesday — keep in fridge up to 5 days</li>
+        <li>Phase 2 variant: add dark chocolate chips + coconut flakes</li>
+        <li>Phase 3 variant: add cocoa powder + coconut flakes + extra chia</li>
+      </ul></div>
+      <div class="tip-card"><h3>Meal Prep Schedule (Tue–Thu)</h3><ul>
+        <li>Sunday evening: overnight oats (Tue) + boil 6 eggs + batch lentil soup + roast veg tray + cook grains + portion snacks + make protein balls</li>
+        <li>Tuesday evening: overnight oats (Thu) + prep Wed lunch + chia pudding + refill snack pots</li>
+        <li>Wednesday evening: prep Thu lunch if not done + restock protein balls if needed</li>
+        <li>Everything in labelled containers in the fridge — grab and go from 6am</li>
+      </ul></div>
+      <div class="tip-card"><h3>Family Dinner Nights</h3><ul>
+        <li>Mon, Wed, Fri + weekends — Isla and Hugo eat the same meal</li>
+        <li>All family dinners are mild — no chilli for Hugo, small amount for Isla</li>
+        <li>Hidden veg in sauces (blended carrot, courgette, pepper) — kids none the wiser</li>
+        <li>Laura scales her portion to hit her targets — James eats more</li>
+        <li>Kids get wholegrain pasta/bread/rice — Laura and James adjust their carb sides</li>
+        <li>One pan, one meal — no separate cooking</li>
+      </ul></div>
+      <div class="tip-card"><h3>Fuelling PT at 10am</h3><ul>
+        <li>Eat breakfast by 8:30am — gives 90 min to digest before PT</li>
+        <li>Breakfast on PT day always includes oats + whey + chia — slow release fuel</li>
+        <li>Post-PT shake within 30 min of finishing — don't skip this</li>
+        <li>Lunch follows within 90 min of the shake</li>
+        <li>Don't train fasted — PT on an empty stomach will hurt performance and recovery</li>
+      </ul></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// PERSON / TAB SWITCHING
+// ══════════════════════════════════════════════════════════
+
+function showPerson(person, btn) {
+  document.querySelectorAll('.person-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.person-tab').forEach(b => { b.classList.remove('active-james'); b.classList.remove('active-laura'); });
+  document.getElementById(person + '-panel').classList.add('active');
+  btn.classList.add('active-' + person);
+}
+
+function showTab(person, tab, btn) {
+  const panel = document.getElementById(person + '-panel');
+  panel.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  panel.querySelectorAll('.nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(person + '-' + tab).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+// ══════════════════════════════════════════════════════════
+// JAMES TRAINING DATA
+// ══════════════════════════════════════════════════════════
+
+const jamesTraining = [
+  { phase:1, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min row or bike","Back squats: 4×8 @ 65–70% 1RM","Push press: 4×8","Ring rows or pull-ups: 3×10","WOD: 3 rounds — 15 KB swings, 10 push-ups, 200m run","Cool-down stretch 5 min"],note:"Focus on form. Log your weights."},
+    {name:"TUE",type:"Run",items:["10 min walk warm-up","30 min easy Zone 2 run","Target easy pace: ~6:30–7:00/km (you can hold a full conversation)","5 min walk cool-down"],note:"At 52 min 10k your easy pace is ~6:30–7:00/km. Don't go faster — base building only."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 400m jog + mobility","Deadlifts: 4×6 @ 70% 1RM","DB bench press: 3×10","Plank holds: 3×45 sec","WOD: AMRAP 12 min — 10 air squats, 10 sit-ups, 10 DB rows"],note:"Keep rest to 90 sec between sets."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["5 min easy spin warm-up","35 min steady-state ride (moderate, flat)","5 min cool-down"],note:"Zone 2. Outdoor or turbo trainer."},
+    {name:"SAT",type:"swim",items:["10 min easy freestyle warm-up","4×50m with 30 sec rest","200m steady continuous swim","10 min cool-down / backstroke"],note:"Technique focus. Breathing rhythm."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:1, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min assault bike","Front squats: 4×6 @ 65%","Strict press: 4×8","Bent-over barbell rows: 3×10","WOD: For time — 400m run, 21 KB swings, 12 pull-ups, 400m run, 15 KB swings, 9 pull-ups"],note:"Helen-style. Pace the runs."},
+    {name:"TUE",type:"Run",items:["5 min walk","35 min Zone 2 run @ ~6:30–7:00/km","5 min walk cool-down","5 min static stretching"],note:"Same easy pace as week 1. Adding 5 min total. Resist going faster."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 10 min row","Romanian deadlifts: 4×8","Dips: 3×10","Goblet squats: 3×12 with KB","WOD: 5 rounds — 10 burpees, 15 box step-ups, 20 double-unders (or 60 singles)"],note:"Burpees full — chest to floor."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["5 min warm-up","40 min with 3×5 min moderate-hard efforts","Easy pace between efforts","5 min cool-down"],note:"First structured bike intervals."},
+    {name:"SAT",type:"swim",items:["300m warm-up mix of strokes","6×50m with 20 sec rest","4×25m fast","Easy 100m cool-down"],note:"Push the 25m sprints slightly."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:1, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 400m jog + hip mobility","Back squats: 5×5 (increase load)","Push press: 4×6","Superset: DB rows + KB swings 3×10 each","WOD: Cindy — 20 min AMRAP, 5 pull-ups, 10 push-ups, 15 air squats"],note:"Benchmark WOD. Record your score."},
+    {name:"TUE",type:"Run",items:["10 min walk","40 min Zone 2 run @ ~6:30–7:00/km","Cool-down walk + full leg stretch"],note:"End of Phase 1 running. ~5–6km covered at easy pace. Building your aerobic engine."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 10 min assault bike","Deadlifts: 5×5 (increase load)","Ring dips: 3×10","Single-leg RDL: 3×8 each side","WOD: 3 rounds — 400m run, 15 pull-ups, 21 KB swings"],note:"Log time."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["5 min warm-up","50 min with 4×6 min moderate-hard","Easy spinning between","5 min cool-down"],note:"Increasing interval duration."},
+    {name:"SAT",type:"swim",items:["400m warm-up","8×50m on 1:15 interval","200m time trial — note your time","100m easy cool-down"],note:"Record time trial. Track progress."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:2, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min row + mobility","Clean & press: 4×5","Back squats: 5×5 @ 72–75%","Pull-ups: 4×max","WOD: For time — 21-15-9 thrusters + bar-facing burpees"],note:"Phase 2. Increase load across all lifts."},
+    {name:"TUE",type:"Run",items:["10 min walk","20 min easy @ ~6:45/km","4×5 min tempo @ ~5:30–5:45/km with 2 min jog recovery","5 min cool-down walk"],note:"First tempo work. At 52 min 10k your tempo pace is ~5:30–5:45/km. Should feel comfortably hard — 7/10 effort."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 400m jog","Deadlifts: 5×4 @ 75–80%","Weighted dips: 3×8","Barbell rows: 4×8","WOD: AMRAP 15 min — 12 wall balls, 9 box jumps, 6 muscle-ups or ring rows"],note:"Heavier than Phase 1."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["10 min warm-up","5×6 min hard (8/10) with 3 min easy between","10 min cool-down"],note:"Harder intervals now."},
+    {name:"SAT",type:"swim",items:["400m warm-up","10×50m on 1:10 interval","300m continuous at race pace effort","100m easy cool-down"],note:"Increasing volume, reducing rest."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:2, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min assault bike","Overhead squat: 4×5","Back squat: 5×5 @ 75%","Chest-to-bar pull-ups: 4×6","WOD: Grace — 30 clean & jerks for time"],note:"Record Grace time. Benchmark."},
+    {name:"TUE",type:"Run",items:["10 min walk","5 min easy @ ~6:45/km","3×8 min tempo @ ~5:30–5:45/km with 2 min recovery","5 min easy cool-down"],note:"Tempo blocks get longer. 8 min at 5:30–5:45/km is demanding — stay controlled, don't sprint."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 5 min row","Romanian deadlift: 4×8","DB bench press: 4×10","DB lunges: 3×12 each leg","WOD: 5 rounds — 200m run, 10 power cleans, 10 burpees"],note:"90 sec rest between rounds."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["10 min warm-up","60 min with 4×8 min hard with 4 min recovery","10 min cool-down"],note:"Longer session. Pre-ride carbs essential."},
+    {name:"SAT",type:"swim",items:["400m warm-up","4×100m on 2:00 interval","6×50m hard on 1:05","Easy 100m down"],note:"Mix of 100m and 50m."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:2, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min row","Squat clean: 5×3","Push jerk: 4×4","Weighted pull-ups: 4×5","WOD: 4 rounds — 15 wall balls, 12 toes-to-bar, 9 hang power cleans"],note:"Week 6. Midpoint. Assess energy."},
+    {name:"TUE",type:"Run",items:["10 min walk","10 min easy @ ~6:45/km","4×10 min tempo @ ~5:30–5:45/km with 90 sec recovery","5 min cool-down"],note:"Longest tempo session yet — 40 min total at race pace effort. Fuel well beforehand. This one will hurt."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 400m jog","Deadlift: 4×4 @ 80%","Strict HSPU: 3×max","KB swings heavy: 4×15","WOD: 3 rounds for time — 500m row, 25 burpees, 25 air squats"],note:"Rowing machine WOD."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["10 min warm-up","70 min total — 5×9 min hard with 4 min recovery","10 min cool-down"],note:"Peak cycling volume. Hydrate well."},
+    {name:"SAT",type:"swim",items:["500m warm-up","8×100m on 2:00 interval","Easy 200m cool-down"],note:"Sustained 100m reps. Efficiency focus."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:2, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min light","Back squat: 3×5 @ 60% — deload","Strict press: 3×8 light","Pull-ups: 3×8 unweighted","WOD: 20 min light — 10 KB swings, 10 sit-ups, 10 box step-ups"],note:"DELOAD WEEK. Reduce intensity intentionally."},
+    {name:"TUE",type:"Run",items:["20 min easy jog @ ~7:00/km or slower","No tempo. Just move."],note:"Deload week. Truly easy. Legs need this before Phase 3."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: walk/jog 400m","Deadlift: 3×5 @ 60%","Ring rows: 3×10","Light conditioning: 3 rounds — 200m jog, 10 air squats, 10 push-ups"],note:"Light. Deload is critical for Phase 3."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["30 min easy spin, flat / low resistance","No intervals this week"],note:"Easy spin only."},
+    {name:"SAT",type:"swim",items:["400m easy mixed strokes","No intervals — just swim comfortably"],note:"Active recovery."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:3, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min assault bike + mobility","Squat clean: 5×3 @ 80%","Weighted pull-ups: 5×5","Front squat: 4×4 @ 80%","WOD: Fran — 21-15-9 thrusters + pull-ups for time"],note:"Phase 3. Hit Fran hard. Record time."},
+    {name:"TUE",type:"Run",items:["10 min walk","5 min easy @ ~6:45/km","5×1 mile (1.6km) @ ~5:10–5:20/km with 2 min standing recovery","5 min cool-down walk"],note:"Mile repeats at sub-5:20/km — this is harder than your 10k race pace. Should feel like 8–9/10. If you blow up, slow down slightly and finish all 5."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 400m jog","Deadlifts: 5×3 @ 82–85%","Strict HSPU: 4×max","Barbell hip thrusts: 4×10","WOD: 5 rounds — 400m run, 15 power snatches, 10 burpee box jumps"],note:"Long complex WOD. Pace the runs."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["10 min warm-up","75 min — 6×8 min very hard with 4 min recovery","10 min cool-down"],note:"Hardest cycling week. Electrolytes essential."},
+    {name:"SAT",type:"swim",items:["500m warm-up","4×200m on 4:00 interval","4×50m sprint on 1:00","Easy 100m cool-down"],note:"200m reps are the peak swim challenge."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:3, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: 10 min row","Back squat: 5×3 @ 85%","Push jerk: 4×4","Chest-to-bar pull-ups: 4×max","WOD: Isabel — 30 snatches for time"],note:"Week 9. Two weeks from the finish."},
+    {name:"TUE",type:"Run",items:["10 min walk","8 min easy @ ~6:45/km","2×15 min @ ~5:20–5:30/km (lactate threshold) with 3 min easy jog recovery","5 min cool-down"],note:"15-min blocks at threshold. At your fitness level this is where it gets uncomfortable. Hold the pace — don't drift. Target: finish both blocks within 10 sec of each other."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 5 min row, hip mobility","Deadlift: 5×3 @ 85%","Ring muscle-ups or rows: 4×max","Weighted lunges: 4×10 each leg","WOD: 4 rounds — 500m row, 20 DB thrusters, 20 toes-to-bar"],note:"High-volume WOD. Manage pace from round 1."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["10 min warm-up","80 min — 4×12 min very hard with 5 min recovery","10 min cool-down"],note:"12-minute efforts. Settle in."},
+    {name:"SAT",type:"swim",items:["500m warm-up","6×200m on 4:00","Easy 200m cool-down"],note:"Volume peak for swimming."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+  { phase:3, days:[
+    {name:"MON",type:"CrossFit",items:["Warm-up: full mobility 15 min","Back squat: 3×5 moderate","WOD: Murph — 1 mile run, 100 pull-ups, 200 push-ups, 300 air squats, 1 mile run (partition as needed)"],note:"FINAL WEEK. Murph is the capstone. Give everything."},
+    {name:"TUE",type:"Run",items:["15 min easy jog @ ~6:45/km","4×800m @ ~5:00–5:10/km with 2 min standing recovery","10 min easy cool-down"],note:"Last hard session. 800m reps faster than 10k race pace. Goal: hit sub-45 min 10k by end of this programme — these reps are how you get there."},
+    {name:"WED",type:"CrossFit",items:["Warm-up: 10 min easy","Deadlifts: 3×5 moderate","Push press: 3×8","WOD: Repeat a favourite benchmark — compare to week 1"],note:"Final session. Measure the improvement."},
+    {name:"THU",type:"rest",items:[],note:""},
+    {name:"FRI",type:"Cycle",items:["Final ride: 60 min steady — your route, your pace","No intervals. Enjoy it."],note:"Celebration ride. You've earned it."},
+    {name:"SAT",type:"swim",items:["400m warm-up","Re-do 200m time trial from week 3","Note improvement — compare times","200m easy cool-down"],note:"Performance benchmark. Measure what changed."},
+    {name:"SUN",type:"rest",items:[],note:""},
+  ]},
+];
+
+// ══════════════════════════════════════════════════════════
+// JAMES MEALS — Mixed breakfasts
+// ══════════════════════════════════════════════════════════
+
+const familyMealPhases = {
+  1: {cals:"1,950",protein:"185g",carbs:"160g",fat:"62g",fibre:"30g+",theme:"Foundation · Italian & Moroccan",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover pre-start family stew from last Sunday, warmed through. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef ragu bolognese — Lean 5%-fat beef mince with soffritto (onion, celery, carrot), garlic, beef stock + splash of balsamic (NO wine), tinned tomatoes, bay, oregano, parmesan rind. Hidden blended veg. Wholegrain pasta for kids, courgette noodles for adults. Parmesan + basil. COOK FOR 6. Beef mince: 750g. Fibre for Laura: courgette noodles + hidden veg + seeds on top = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef ragu bolognese from Monday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken thigh stir-fry — Skinless thigh marinated in garlic + ginger + low-sodium soy + honey + sesame. Pak choi, peppers, spring onions, mangetout, edamame for extra fibre. Sesame + lime + coriander. Kids get plain strips before sauce. Brown rice. COOK FOR 6. Chicken: 900g. Rice: 400g dry. Fibre: edamame + pak choi = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken thigh stir-fry from Tuesday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef + lentil cottage pie — Lean mince with Worcestershire, thyme, rosemary, garlic, celery, carrot, lentils, beef stock + tomato purée (NO wine). Sweet potato mash topping, parmesan grilled on top. COOK FOR 6. Beef mince: 750g. Lentils: 200g. Fibre: lentils + sweet potato = ~10g — strong Laura day. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Beef + lentil cottage pie from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Lamb kofta + Greek salad (REST DAY) — Lamb mince with onion, garlic, cumin, coriander, smoked paprika, mint, parsley — skewers, grilled. Tzatziki, Greek salad (tomato, cucumber, red onion, olives, feta). ADULT NOTE: skip the flatbread — it's a rest day, carbs stay under 100g. Kids get 1 wholegrain flatbread each. COOK FOR 6. Lamb mince: 900g. Fibre: Greek salad + olives = ~6g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"50g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Lamb kofta + Greek salad (REST DAY) from Thursday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken fajitas — Chicken breast in lime + smoked paprika + cumin + garlic + chipotle + oregano. Charred peppers, red onions. Wholegrain wraps for kids, lettuce cups for adults. Guacamole, pico de gallo, Greek yoghurt, cheddar, lime, coriander. COOK FOR 6. Chicken: 900g. Fibre: peppers + avocado + black beans stirred in = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Chicken fajitas from Friday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"Sirloin steak + chimichurri — Sea salt + pepper, seared hot, rested, sliced. Chimichurri (parsley + garlic + red wine vinegar + oil + chilli — vinegar only, no wine). Roasted broccoli, asparagus, cherry tomatoes, garlic butter. Sweet potato wedges with rosemary. Cook extra for Sun lunch. Sirloin: 1kg total. Fibre: broccoli + asparagus + sweet potato = ~9g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Sirloin steak + chimichurri from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"Moroccan slow-cooked lamb stew (REST DAY) — Diced lamb with onion, garlic, cumin, coriander, cinnamon, ras el hanout, tinned tomatoes, chickpeas, dried apricots, lamb stock. Finished with coriander + Greek yoghurt. ADULT NOTE: skip the couscous — rest day, carbs <100g. Extra courgette + aubergine roasted alongside for adults. Kids get couscous. COOK FOR 6. Diced lamb: 1kg. Fibre: chickpeas + apricots + tomato = ~9g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  2: {cals:"1,950",protein:"185g",carbs:"160g",fat:"62g",fibre:"30g+",theme:"Thai & Mediterranean",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Moroccan slow-cooked lamb stew (REST DAY) from last Sunday, warmed through. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Thai green chicken curry — Chicken thighs in green curry paste + coconut milk + fish sauce + lime leaves + Thai basil. Green beans, pak choi, baby corn, edamame. Jasmine rice. Kids get plain coconut-milk chicken + rice. COOK FOR 6. Chicken: 900g. Fibre: pak choi + beans + edamame = ~9g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Thai green chicken curry from Monday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Greek beef keftedes — Beef meatballs (garlic, oregano, mint, cinnamon) in rich tomato-cinnamon sauce (beef stock, NO wine). Wholegrain orzo + crumbled feta + fresh dill. COOK FOR 6. Beef mince: 750g. Fibre: wholegrain orzo + sauce veg = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Greek beef keftedes from Tuesday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Lemon + garlic cod tray bake — Cod loins on cherry tomatoes, courgette, fennel, new potatoes, olives, lemon, olive oil, oregano. One tray. COOK FOR 6. Cod: 1kg. Fibre: fennel + courgette + tomato = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Lemon + garlic cod tray bake from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Grilled lamb steaks + salsa verde (REST DAY) — Lamb leg steaks marinated in garlic + rosemary + lemon + oil, seared. Salsa verde (parsley, capers, anchovy, garlic, oil, lemon). ADULT NOTE: green beans + roasted courgette only — skip the new potatoes on rest day. Kids get crushed new potatoes with mint. COOK FOR 6. Lamb: 900g. Fibre: green beans + courgette = ~6g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"50g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Grilled lamb steaks + salsa verde (REST DAY) from Thursday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Garlic prawn linguine — King prawns in garlic + chilli + cherry tomato + lemon + olive oil + parsley (stock not wine), tossed with wholegrain linguine. Kids get plain buttered pasta + prawns. COOK FOR 6. Prawns: 750g. Wholegrain linguine: 500g. Fibre: wholegrain pasta + tomato = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Garlic prawn linguine from Friday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"Rib-eye steak + peppercorn sauce — Rested and sliced. Peppercorn sauce made with beef stock + crushed peppercorns + Greek yoghurt + mustard (NO brandy, NO cream). Dauphinoise-style sweet potato slices, griddled asparagus. Cook extra for Sun lunch. Rib-eye: 1kg. Fibre: asparagus + sweet potato = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Rib-eye steak + peppercorn sauce from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"Whole roast chicken + trimmings (REST DAY) — Free-range bird rubbed with butter + garlic + thyme + lemon, roasted slow. Honey carrots, steamed broccoli, gravy from pan juices. ADULT NOTE: skip the roast potatoes + Yorkshires — rest day, extra greens instead. Kids get the roasties. Strip the carcass for Monday lunch. COOK FOR 6. Chicken: 2kg bird. Fibre: broccoli + carrots = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  3: {cals:"1,950",protein:"185g",carbs:"160g",fat:"62g",fibre:"30g+",theme:"Asian-Latin",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Whole roast chicken + trimmings (REST DAY) from last Sunday, warmed through. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Korean beef bulgogi bowls — Thinly sliced beef in soy + pear + garlic + ginger + sesame + gochujang (no sake — sub rice vinegar + extra sesame oil). Rice bowls with pickled cucumber, carrot, kimchi (adults), fried egg, sesame. Kids: plain beef + rice. COOK FOR 6. Beef: 800g. Fibre: kimchi + pickled veg + carrot = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Korean beef bulgogi bowls from Monday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken tikka masala — Chicken thighs in yoghurt + garam masala + turmeric + ginger marinade, grilled, then simmered in creamy tomato-onion gravy (Greek yoghurt, no cream). Basmati rice + warm wholegrain naan for kids. COOK FOR 6. Chicken: 900g. Fibre: tomato gravy + spinach stirred in = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"50g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken tikka masala from Tuesday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Sea bass en papillote — Fillets steam-baked in parchment with fennel, lemon, garlic, cherry tomatoes, dill (NO wine — use fish stock). Lemony orzo + wilted spinach. COOK FOR 6. Sea bass: 8 fillets. Fibre: fennel + spinach + tomato = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Sea bass en papillote from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Slow-braised lamb ragu (REST DAY) — Diced lamb braised low & slow with onion, garlic, rosemary, beef stock + balsamic + tomato (no wine) until fork-tender. ADULT NOTE: served on a bed of wilted spinach + courgette ribbons instead of pappardelle. Kids: wholegrain pappardelle. Parmesan + gremolata. COOK FOR 6. Diced lamb: 800g. Fibre: spinach + courgette + tomato = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"50g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Slow-braised lamb ragu (REST DAY) from Thursday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"King prawn & chicken paella — Chicken thigh + prawns + saffron + smoked paprika + peppers + peas + tomato + bomba rice. One pan. Socarrat crust. Lemon. COOK FOR 6. Chicken: 400g. Prawns: 400g. Fibre: peppers + peas = ~7g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover King prawn & chicken paella from Friday. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"T-bone steak + béarnaise — Dry-brined T-bone, seared, rested, sliced. Homemade béarnaise (tarragon, shallot, white wine vinegar, egg yolk, butter — vinegar only, no wine). Triple-cooked sweet potato wedges, buttered spinach with garlic. Sun lunch: steak salad. T-bone: 1kg. Fibre: spinach + sweet potato = ~8g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover T-bone steak + béarnaise from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Family Dinner",desc:"Slow-cooked beef brisket (REST DAY) — Brisket rubbed in paprika + brown sugar + garlic + salt + pepper, slow-cooked 4 hrs in beef stock + cider vinegar + onions + carrots (NO stout). ADULT NOTE: skip the mash — double veg instead (roasted cauliflower, red cabbage slaw, carrots). Kids: creamy mash. COOK FOR 6. Brisket: 1.5kg raw. Fibre: slaw + cauliflower + carrots = ~10g. Portions: James 220g · Laura 150g · Isla 90g · Hugo 60g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  4: {cals:"2,000",protein:"195g",carbs:"165g",fat:"65g",fibre:"30g+",theme:"Build · Asian fusion + classics",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Slow-cooked beef brisket (REST DAY) from last Sunday, warmed through. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef rendang — Diced beef slow-cooked in coconut milk + lemongrass + galangal + garlic + chilli paste + kaffir lime. Jasmine rice, cucumber + mint salad. Kids: mild coconut + beef. COOK FOR 6. Diced beef: 900g. Fibre: cucumber salad + coconut = ~5g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef rendang from Monday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken piccata — Chicken breasts floured, pan-fried, deglazed with chicken stock + lemon + capers + butter (NO wine — stock + extra lemon). Crushed new potatoes, tenderstem broccoli, fresh parsley. COOK FOR 6. Chicken: 900g. Fibre: tenderstem + new potatoes = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken piccata from Tuesday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Haddock & sweet potato fishcakes — Haddock flaked into mashed sweet potato with spring onion, dill, lemon zest, mustard. Egg + breadcrumb, pan-fried. Wilted spinach + poached eggs + lemon butter (skip hollandaise — too rich for deficit). COOK FOR 6. Haddock: 800g. Fibre: sweet potato + spinach = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Haddock & sweet potato fishcakes from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Slow-braised lamb shank (REST DAY) — One shank per adult, half-shank for kids. Braised in beef stock + rosemary + garlic + tomato (NO wine) for 3 hrs. ADULT NOTE: served over buttered cabbage + greens, NOT polenta/mash. Kids: creamy polenta. Gremolata. COOK FOR 6. Lamb shanks: 6. Fibre: cabbage + greens = ~7g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"60g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Slow-braised lamb shank (REST DAY) from Thursday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Prawn + chicken jambalaya — Cajun-spiced: prawns + chicken thigh + peppers + celery + onion + smoked paprika + thyme + tomato + long grain rice. One pot. COOK FOR 6. Prawns: 400g. Chicken: 400g. Fibre: trinity veg + tomato = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Prawn + chicken jambalaya from Friday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Fillet steak + blue cheese butter — Prime fillet, pan-seared in butter + thyme + garlic, rested. Blue cheese butter melting on top. Hasselback sweet potatoes, griddled asparagus, watercress salad. Fillet: 1kg. Fibre: asparagus + watercress + sweet potato = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Fillet steak + blue cheese butter from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Sunday roast chicken (REST DAY) — Big free-range bird, herb butter under skin, stuffed with lemon + garlic + thyme. Honey carrots, cauliflower cheese (Greek yoghurt version), greens, gravy from stock. ADULT NOTE: skip roasties + Yorkshires — extra greens + cauliflower only. Kids: roasties + Yorkshires. COOK FOR 6. Chicken: 2kg. Fibre: cauliflower + greens + carrots = ~10g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  5: {cals:"2,000",protein:"195g",carbs:"165g",fat:"65g",fibre:"30g+",theme:"Build · French & Asian",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Sunday roast chicken (REST DAY) from last Sunday, warmed through. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Thai beef salad — Seared rump sliced thin over mixed leaves, cucumber, red onion, mint, coriander, Thai basil, peanuts, + nam jim (lime + fish sauce + chilli + palm sugar + garlic). Jasmine rice on side. Kids: plain beef + rice. COOK FOR 6. Rump: 900g. Fibre: salad + herbs + peanuts = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Thai beef salad from Monday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken katsu curry — Panko-crumbed chicken breast baked (not fried), sliced over rice with Japanese curry sauce (onion, carrot, apple, curry roux). Steamed broccoli. Kids love it. COOK FOR 6. Chicken: 900g. Fibre: apple + carrot + broccoli = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken katsu curry from Tuesday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Tuna steak niçoise — Seared tuna (rare) over warm niçoise: new potatoes, green beans, cherry tomatoes, soft-boiled eggs, anchovy-olive dressing. Kids: tuna + boiled egg + potato. COOK FOR 6. Tuna: 6 steaks. Fibre: green beans + tomato + potatoes = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Tuna steak niçoise from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Butterflied leg of lamb (REST DAY) — Marinated in garlic + rosemary + harissa + yoghurt + lemon, grilled. Sliced. ADULT NOTE: served with Greek salad + roasted aubergine only — skip flatbreads. Kids: flatbread + tzatziki. COOK FOR 6. Lamb leg: 1.2kg. Fibre: aubergine + Greek salad = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"60g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Butterflied leg of lamb (REST DAY) from Thursday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Prawn arrabbiata — King prawns in fiery tomato-garlic-chilli-basil sauce, tossed with wholegrain linguine. Mild for kids. Parmesan + parsley. COOK FOR 6. Prawns: 750g. Fibre: wholegrain linguine + tomato = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Prawn arrabbiata from Friday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Rump steak + café de Paris butter — Rested steak, topped with melting café de Paris butter (herbs, capers, anchovy, shallots — NO wine). Thick-cut sweet potato oven chips, griddled courgette + asparagus. Rump: 1kg. Fibre: asparagus + courgette + sweet potato = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Rump steak + café de Paris butter from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Coq au… stock (REST DAY) — Chicken thighs braised in chicken stock + balsamic + mushrooms + shallots + thyme (NO red wine — use stock + balsamic + tomato purée for depth). ADULT NOTE: extra leeks + green beans in the pot instead of mash; kids get creamy mash. COOK FOR 6. Chicken: 1kg. Fibre: leeks + green beans + mushrooms = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  6: {cals:"2,000",protein:"195g",carbs:"165g",fat:"65g",fibre:"30g+",theme:"Midpoint reward · Classics",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Coq au… stock (REST DAY) from last Sunday, warmed through. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef stroganoff (alcohol-free) — Strips of rump seared fast, finished in mushrooms + shallots + Dijon + paprika + Greek yoghurt + beef stock (NO brandy — sub malt vinegar + Worcestershire). Wholegrain tagliatelle. COOK FOR 6. Beef: 800g. Fibre: mushrooms + wholegrain pasta = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef stroganoff (alcohol-free) from Monday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken souvlaki — Thigh marinated in yoghurt + garlic + lemon + oregano, skewered, grilled. Wholegrain flatbreads, tzatziki, Greek salad, oregano sweet potato fries. COOK FOR 6. Chicken: 900g. Fibre: Greek salad + sweet potato = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken souvlaki from Tuesday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Grilled cod + salsa verde — Thick cod fillets seared crisp, with salsa verde and lemony-garlicky crushed new potatoes + wilted greens. COOK FOR 6. Cod: 1kg. Fibre: greens + potatoes + herbs = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Grilled cod + salsa verde from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Italian lamb meatballs (REST DAY) — Lamb mince with garlic, oregano, mint, parmesan, breadcrumbs, egg — baked, then simmered in tomato-basil sauce. ADULT NOTE: served over courgette ribbons, NOT rigatoni. Kids: wholegrain rigatoni. COOK FOR 6. Lamb mince: 900g. Fibre: courgette + tomato = ~7g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"60g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Italian lamb meatballs (REST DAY) from Thursday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Garlic prawn skewers + coconut rice — Prawns marinated in garlic + lime + chilli + coriander, grilled. Coconut jasmine rice, mango salsa, shredded cabbage slaw. COOK FOR 6. Prawns: 750g. Fibre: slaw + mango + cabbage = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Garlic prawn skewers + coconut rice from Friday. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Tomahawk steak night — Big tomahawk reverse-seared, rested, sliced at the table. Triple-cooked chips (sweet potato alt for Laura), béarnaise (vinegar, no wine), charred broccolini, creamed spinach (Greek yoghurt base). Sun lunch: steak sandwich. Tomahawk: 1.2kg. Fibre: broccolini + spinach = ~9g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Tomahawk steak night from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Family Dinner",desc:"Pulled brisket pitas (REST DAY) — Brisket rubbed in smoked paprika + cumin + garlic + brown sugar, slow-cooked 4 hrs with onions + beef stock + cider vinegar (NO stout). Pulled into warm pitas with slaw, tahini yoghurt, pickles. ADULT NOTE: use lettuce wraps or pitas halved for portion control; kids get full pitas. COOK FOR 6. Brisket: 1.5kg raw. Fibre: slaw + tahini + pickles = ~8g. Portions: James 240g · Laura 160g · Isla 100g · Hugo 70g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  7: {cals:"1,800",protein:"180g",carbs:"140g",fat:"58g",fibre:"30g+",theme:"DELOAD · simpler cooking, same quality",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Pulled brisket pitas (REST DAY) from last Sunday, warmed through. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef stir-fry with broccoli + rice — Thinly sliced rump in soy + ginger + garlic + honey + sesame. Tenderstem, peppers, spring onion. Brown rice. COOK FOR 6. Rump: 800g. Fibre: tenderstem + peppers = ~7g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef stir-fry with broccoli + rice from Monday. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken fajitas (deload) — Simpler: chicken + peppers + onions + spice rub + wraps + salsa + yoghurt + avocado slices. COOK FOR 6. Chicken: 900g. Fibre: peppers + avocado + black beans = ~8g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken fajitas (deload) from Tuesday. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Miso black cod — Cod fillets marinated in white miso + mirin + rice vinegar + sugar (NO sake — extra mirin + vinegar), grilled. Rice + pak choi + sesame-ginger carrots. COOK FOR 6. Cod: 1kg. Fibre: pak choi + carrots = ~6g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Miso black cod from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Lamb koftas (REST DAY — winner repeat) — Same as W1: lamb + spices on skewers, tzatziki, Greek salad. ADULT NOTE: skip the flatbread, extra salad. Kids: flatbread. COOK FOR 6. Lamb mince: 900g. Fibre: Greek salad = ~6g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"70g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Lamb koftas (REST DAY — winner repeat) from Thursday. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Prawn + avocado rice bowls — Garlic + lime prawns on rice with avocado, cucumber, edamame, sweetcorn, pickled ginger, spicy yoghurt. COOK FOR 6. Prawns: 750g. Fibre: edamame + avocado + corn = ~9g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Prawn + avocado rice bowls from Friday. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Family Dinner",desc:"Pan-seared sirloin + herb butter — Classic. Salt + pepper, butter-basted with thyme + garlic, rested. Sweet potato mash, buttered greens. Sirloin: 1kg. Fibre: greens + sweet potato = ~7g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Pan-seared sirloin + herb butter from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Family Dinner",desc:"One-pan roast chicken (REST DAY) — Whole bird on halved new potatoes, shallots, carrots, lemon, garlic, thyme. Easy. ADULT NOTE: skip the potatoes, extra greens (broccoli + kale). Kids: potatoes. Chicken: 1.8kg. Fibre: carrots + greens = ~8g. Portions: James 200g · Laura 140g · Isla 90g · Hugo 60g (DELOAD)."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  8: {cals:"1,950",protein:"200g",carbs:"150g",fat:"60g",fibre:"30g+",theme:"Peak · Caribbean + slow-cook",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover One-pan roast chicken (REST DAY) from last Sunday, warmed through. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chilli con carne — Beef mince + kidney beans + black beans + peppers + tomato + chipotle + cumin + dark chocolate + coffee (no beer). Brown rice, Greek yoghurt, cheese, jalapeños, guacamole. Milder for kids. COOK FOR 6. Beef mince: 750g. Fibre: beans + peppers + avocado = ~12g — huge Laura day. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Chilli con carne from Monday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Jerk chicken — Chicken thigh in jerk marinade (scotch bonnet optional — mild version for kids: allspice + thyme + ginger + garlic + soy + lime). Grilled. Rice & peas (kidney beans + coconut rice). Grilled pineapple. COOK FOR 6. Chicken: 900g. Fibre: kidney beans + pineapple = ~9g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Jerk chicken from Tuesday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Sea bream + romesco — Fillets seared crispy with romesco (roasted red pepper + almond + garlic + smoked paprika + sherry vinegar — vinegar only). Freekeh salad with tomato, cucumber, parsley. COOK FOR 6. Sea bream: 8 fillets. Fibre: freekeh + almonds + salad = ~10g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Sea bream + romesco from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Slow-cooked lamb shoulder (REST DAY) — Rubbed in garlic + rosemary + anchovy + lemon, roasted low 4 hrs until pulling apart. ADULT NOTE: served over Greek salad + roasted aubergine + pomegranate, NOT flatbreads. Kids: flatbread + tzatziki. COOK FOR 6. Lamb shoulder: 1.5kg bone-in. Fibre: aubergine + pomegranate + salad = ~9g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"70g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Slow-cooked lamb shoulder (REST DAY) from Thursday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"King prawn linguine bianco — Prawns + garlic + chilli + lemon + fish stock + parsley + olive oil (NO wine). Wholegrain linguine. Parmesan. COOK FOR 6. Prawns: 750g. Fibre: wholegrain pasta + parsley = ~7g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover King prawn linguine bianco from Friday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Ribeye + chimichurri — Thick ribeye seasoned heavily, seared, basted. Fresh chimichurri (vinegar, not wine). Hasselback sweet potatoes, griddled baby gem with caesar drizzle (Greek yoghurt base). Ribeye: 1kg. Fibre: baby gem + sweet potato = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Ribeye + chimichurri from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Sunday lamb roast (REST DAY) — Slow-roast leg of lamb with mint sauce, honey carrots, cauliflower cheese (Greek yoghurt), greens, gravy from stock (not wine). ADULT NOTE: skip roasties + Yorkshires — extra cauliflower + greens. Kids: roasties + Yorkshires. COOK FOR 6. Leg of lamb: 2kg bone-in. Fibre: cauliflower + greens + carrots = ~10g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  9: {cals:"1,950",protein:"200g",carbs:"150g",fat:"60g",fibre:"30g+",theme:"Peak · Classics + Asian",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Sunday lamb roast (REST DAY) from last Sunday, warmed through. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef bourguignon (alcohol-free) — Braising beef slow-cooked in beef stock + balsamic + porcini soaking liquid + tomato purée + mushrooms + baby onions + thyme (NO wine). 3 hrs low. ADULT NOTE: served over mashed celeriac (lower carb), kids get creamy potato mash. Classic, rich, deep flavour. COOK FOR 6. Braising beef: 1kg. Fibre: celeriac + mushrooms + onions = ~9g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef bourguignon (alcohol-free) from Monday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Chicken satay + peanut sauce — Chicken thigh in satay marinade (soy + coconut + lime + garlic + turmeric), grilled on skewers. Peanut sauce (peanut butter + coconut + lime + soy + chilli). Jasmine rice, cucumber-carrot pickle. COOK FOR 6. Chicken: 900g. Fibre: pickle + peanut = ~7g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Chicken satay + peanut sauce from Tuesday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Homemade fish pie — Cod + haddock + prawns in light mustard-dill sauce (Greek yoghurt + fish stock, no cream). Sweet potato mash, parmesan grilled on top. Peas. COOK FOR 6. Mixed fish: 1kg total. Fibre: peas + sweet potato = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Homemade fish pie from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Lamb tagine (REST DAY) — Diced lamb with apricots + almonds + onion + ginger + cumin + coriander + cinnamon + saffron + preserved lemon + stock. ADULT NOTE: served over wilted spinach + cauliflower 'couscous' (blitzed cauli) — skip regular couscous. Kids: real couscous. Mint + pomegranate on top. COOK FOR 6. Diced lamb: 1kg. Fibre: cauli + spinach + apricots + almonds = ~11g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"70g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Lamb tagine (REST DAY) from Thursday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Butterflied prawns + garlic chilli noodles — Large tiger prawns butterflied, marinated in garlic + chilli + lime, grilled. Ginger-garlic-soy egg noodles with pak choi + spring onion + chilli oil. COOK FOR 6. Prawns: 800g. Fibre: pak choi + spring onion = ~6g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover Butterflied prawns + garlic chilli noodles from Friday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Côte de boeuf — Bone-in ribeye for sharing. Seared, butter-basted, rested, sliced. Red wine jus replaced with beef stock reduction + tamari + balsamic (NO wine). Creamed spinach (Greek yoghurt), olive oil roast potatoes. Côte de boeuf: 1.2kg. Fibre: spinach + potatoes = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Côte de boeuf from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Chicken Milanese + gremolata (REST DAY) — Chicken breasts pounded thin, breaded (panko + parmesan), shallow-fried crisp. ADULT NOTE: served on dressed rocket + cherry tomatoes + parmesan shavings — skip the potatoes. Kids: roast baby potatoes. COOK FOR 6. Chicken breast: 1kg. Fibre: rocket + tomato = ~6g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+  10: {cals:"1,950",protein:"200g",carbs:"150g",fat:"60g",fibre:"30g+",theme:"FINALE · crowd-pleasers",days:[{day:"Monday",note:"CrossFit AM/PM · Lunch = last Sun leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Adults + kids. Fuels CF. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"1 apple + protein shake (adults, training day top-up)"},{label:"Lunch",desc:"leftover Chicken Milanese + gremolata (REST DAY) from last Sunday, warmed through. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Beef bolognese (finale, alcohol-free) — Ragu with beef + lean minced sirloin, long cook, beef stock + balsamic + tomato paste + porcini + nutmeg (NO wine). Wholegrain tagliatelle for kids, courgette noodles for adults, parmesan. Full circle from W1. COOK FOR 6. Beef mince: 750g. Fibre: courgette + tomato + seeds = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Tuesday",note:"Run · Lunch = Mon leftovers",meals:[{label:"Breakfast — pre-run",desc:"Protein pancakes — 2 eggs + 1 scoop whey + 1 banana, blended and pan-fried. Greek yoghurt + berries on top. Batch for the family. ~380 kcal / 32g P."},{label:"Lunch",desc:"Leftover Beef bolognese (finale, alcohol-free) from Monday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"2 boiled eggs + cherry tomatoes (adults) · cheese cubes + fruit pouch (kids)"},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Piri piri chicken — Spatchcocked chicken in piri piri (bird's eye chilli + lemon + garlic + paprika + oregano + oil), butterflied and grilled. Peri peri sweet potato fries + coleslaw. COOK FOR 6. Whole chicken: 1.8kg spatchcocked. Fibre: slaw + sweet potato = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Wednesday",note:"CrossFit · Lunch = Tue leftovers",meals:[{label:"Breakfast — pre-WOD carbs",desc:"60g oats + 1 scoop whey + blueberries + cinnamon. Same as Mon. ~350 kcal / 30g P."},{label:"Mid-morning",desc:"Protein shake (adults)"},{label:"Lunch",desc:"Leftover Piri piri chicken from Tuesday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"Thai red fish curry — Cod + prawns in red curry paste + coconut milk + fish sauce + lime leaves. Green beans, aubergine, Thai basil. Jasmine rice. Mild for kids. COOK FOR 6. Cod: 600g. Prawns: 400g. Fibre: aubergine + beans = ~7g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Thursday",note:"REST DAY · Lower carbs for adults · Lunch = Wed leftovers",meals:[{label:"Breakfast — rest day, low carb",desc:"3-egg scramble with spinach, garlic, chilli flakes + black pepper (adults). Cheddar scramble for Isla. Egg + buttered soldier for Hugo. ~280 kcal / 24g P for adults. NO OATS — carbs drop on rest day."},{label:"Protein shake",desc:"Whey in water mid-morning (adults) — no creatine on rest day"},{label:"Lunch",desc:"Leftover Thai red fish curry from Wednesday. Adults: pick out the protein + veg, leave the starch (rest-day carb control). James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Snack",desc:"150g authentic Greek yoghurt (TOTAL/Fage 5%) + berries + 10g pumpkin seeds — everyone"},{label:"Family Dinner",desc:"Moussaka (REST DAY) — Layers of aubergine + spiced lamb mince (cinnamon, oregano, tomato) + Greek-yoghurt béchamel + parmesan. Baked until bubbling. Greek salad on side. ADULT NOTE: portion controlled — 1 square — and skip the bread. Kids: bigger square + wholegrain bread. COOK FOR 6. Lamb mince: 800g. Fibre: aubergine + salad = ~8g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Friday",note:"Cycling · Lunch = Thu leftovers",meals:[{label:"Pre-ride breakfast",desc:"70g oats + 1 scoop whey + 1 banana + black coffee. Kids: oats + honey + banana. ~420 kcal / 32g P — biggest oat breakfast, fuels the ride."},{label:"During ride",desc:"Banana or gel for 60+ min rides"},{label:"Lunch",desc:"Leftover Moussaka (REST DAY) from Thursday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Family Dinner",desc:"King prawn risotto — Creamy arborio risotto (chicken stock, NO wine — finish with lemon + parmesan) finished with garlic butter prawns, lemon zest, parsley. Adults can sub half the rice with cauliflower rice for lower carb. COOK FOR 6. Prawns: 800g. Arborio: 500g. Fibre: parsley + parmesan + cauli option = ~6g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Saturday",note:"Swim · Lunch = Fri leftovers · Special night",meals:[{label:"Breakfast — pre-swim",desc:"Authentic Greek yoghurt (TOTAL 5% or Fage) 200g + 1 scoop whey + mixed berries + pumpkin seeds + honey (adults). Kids: yoghurt + berries + honey + granola. ~340 kcal / 38g P."},{label:"Post-workout shake",desc:"Whey + creatine in water within 30 min. 25g protein."},{label:"Lunch",desc:"Leftover King prawn risotto from Friday. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Fillet steak finale — Centre-cut fillet, seared in butter + thyme + garlic, rested. Red wine jus replaced with beef stock + tamari + balsamic (NO wine). Truffle mash (or parmesan mash), griddled asparagus, watercress. Celebration dinner. Fillet: 1kg. Fibre: asparagus + watercress = ~7g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]},{day:"Sunday",note:"REST DAY · Prep day · Lower carbs for adults",meals:[{label:"Brunch — rest day",desc:"Protein pancake stack — 2 eggs + 1 scoop whey + banana + oats blended. Greek yoghurt + berries + honey for kids. ~420 kcal / 35g P. Rest day so skip a second carb meal later."},{label:"Prep tasks",desc:"Batch protein balls (whole week) · hard-boil 8 eggs · pre-chop week's veg · make weekday sauces (chimichurri / tzatziki / salsa) · portion kids' snacks (yoghurt pouches / raisins / fruit)"},{label:"Lunch",desc:"Leftover Fillet steak finale from Saturday. Cold salad or warmed. Adults: lean on the protein + veg, skip heavy carb sides. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Family Dinner",desc:"Full family roast chicken (REST DAY) — Final Sunday. Big free-range chicken, buttered under skin, roasted with lemon + thyme + garlic. Honey carrots, cauliflower cheese (Greek yoghurt), greens, gravy from pan juices. ADULT NOTE: skip roasties + Yorkshires + pudding — stay on plan to finish the 10 weeks. Kids: full works + berry Eton mess. Proper family feast. COOK FOR 6. Chicken: 2kg. Fibre: cauliflower + greens + carrots = ~10g. Portions: James 250g · Laura 165g · Isla 110g · Hugo 75g."},{label:"Evening treat (Laura)",desc:"2 protein balls (oats + whey + almond butter + dark cocoa — batched Sunday). ~80 kcal / 7g P / 4g fibre each."}]}]},
+};
+// 10 distinct weekly menus — ALIGNED with fitness + fat-loss plan:
+//   • NO alcohol in any recipe (plan rule)
+//   • Rest days (Thu + Sun) have reduced carbs for adults; kids keep the starch
+//   • Post-workout shake called out on every training day
+//   • Laura's 30g fibre target flagged inline each day
+//   • Protein balls noted every evening
+const jamesMealPhases = familyMealPhases;
+
+// ══════════════════════════════════════════════════════════
+// LAURA TRAINING DATA
+// ══════════════════════════════════════════════════════════
+
+const lauraTraining = [
+  { phase:1, label:"Foundation", days:[
+    {name:"MON",type:"pt",items:["PM Personal Trainer session","Follow your trainer's programme exactly","Focus on form and range of motion","Log weights used for all lifts"],note:"PT sets the programme. Ask about progressive load."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit class","Follow gym WOD as programmed","Scale weights appropriately — ask coach","Focus on movement quality week 1–2"],note:"Don't ego-lift week 1. Build into it."},
+    {name:"WED",type:"rest",items:["REST or optional easy swim","If swimming: 20 min easy — any stroke, no pressure","Focus on breathing and relaxation in the water","Skip if body is tired — rest wins"],note:"Option to swim on rest days. Keep it genuinely easy — this is recovery, not training."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit class","Follow gym WOD","Push conditioning harder than strength","Score the WOD — track it"],note:"Note your score. Benchmark for week 10."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class — any time","Follow gym WOD","Third session this week — manage energy","Communicate fatigue to coach if needed"],note:"Third CF session. Pace accordingly."},
+    {name:"SAT",type:"run",items:["Easy 20 min Zone 2 run","Target pace: ~5:45–6:15/km (sub-30 min 5k = ~5:55/km race pace, easy = slower)","Conversational pace — if you can't talk easily, slow down","10 min walk cool-down"],note:"At sub-30 min 5k your easy pace is ~5:45–6:15/km. Zone 2 only — don't race it."},
+    {name:"SUN",type:"rest",items:["REST or optional easy swim","If swimming: 20–25 min relaxed laps","Mix strokes — freestyle, backstroke, breaststroke","Skip entirely if body needs full rest"],note:"Sunday swim is always optional. Never obligatory. Rest is training too."},
+  ]},
+  { phase:1, label:"Foundation", days:[
+    {name:"MON",type:"pt",items:["PM PT session","Request progressive load from week 1","Log all lifts and sets"],note:"Should be slightly harder than week 1."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit class","Aim for prescribed weights on movements you're confident with","Scale only where form would break down"],note:"Second week — start pushing prescribed weights."},
+    {name:"WED",type:"rest",items:["REST or optional swim","If swimming: 300m easy warm-up + 4×50m steady with 30 sec rest","Total ~20–25 min","Only if legs feel good after Mon/Tue"],note:"Easy swim option. Skip if fatigued from back-to-back Mon/Tue sessions."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit class","Go after the WOD — full effort","Note your result vs week 1"],note:"Compare score to last Thursday."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Active recovery pace — this is the third session","Technique focus over intensity"],note:"Don't redline. Week is almost done."},
+    {name:"SAT",type:"run",items:["25 min Zone 2 run @ ~5:50–6:15/km","Keep it relaxed — breathing easy throughout","10 min walk cool-down"],note:"Adding 5 min from last week. Same easy pace."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 25 min easy — any stroke","Good full-body flush after a training week","No pressure — skip if tired"],note:"Optional Sunday swim. Easy movement only."},
+  ]},
+  { phase:1, label:"Foundation", days:[
+    {name:"MON",type:"pt",items:["PM PT session — week 3","Load should be increasing","Discuss goals with trainer — are they progressing you?"],note:"End of Phase 1. PT should have solid baseline now."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit class","Push for prescribed weight on barbell movements","Record the WOD score"],note:"Last Phase 1 CF session. Give a clear effort."},
+    {name:"WED",type:"rest",items:["REST or optional swim","If swimming: 400m easy + 4×50m with 20 sec rest","Keep effort at 5–6/10 max","Good mid-week active recovery"],note:"Phase 1 final Wednesday. Easy swim is a great active recovery option."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit class","Benchmark effort — note result clearly","Compare to week 1 Thursday"],note:"Phase 1 close. Measure where you started."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Consistent effort — 3rd session of the week","Technique and endurance focus"],note:"Phase 1 final session."},
+    {name:"SAT",type:"run",items:["30 min Zone 2 run @ ~5:50–6:15/km","Build distance without increasing effort"],note:"30 min at easy pace — ~5km covered. Good milestone."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 400m relaxed — any pace, any stroke","End of Phase 1 — could do a mini 200m time trial to set a baseline","Easy cool-down after"],note:"Optional: record a 200m swim time trial as a Phase 1 baseline."},
+  ]},
+  { phase:2, label:"Build", days:[
+    {name:"MON",type:"pt",items:["PM PT — Phase 2 begins","Discuss progression targets with trainer","Push for increased load across all movements"],note:"Phase 2. Ask trainer to step up the programme."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit class","Aim for prescribed on all movements where safe","Push WOD pace — you're 4 weeks in now"],note:"No excuses week 4. Go for it."},
+    {name:"WED",type:"rest",items:["REST or optional swim","If swimming: 400m warm-up + 6×50m with 20 sec rest","Slightly more structure than Phase 1 swims","Skip if body is still adjusting to Phase 2 intensity"],note:"Phase 2 rest day. Swim if energy is good — skip if not."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit class","Full prescribed effort where possible","Chase the score"],note:"Phase 2 intensity up. Keep score."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Competitive mindset — try to beat at least one person in the class","Track score"],note:"Healthy competition in class boosts effort."},
+    {name:"SAT",type:"run",items:["30 min Zone 2 run @ ~5:50/km","Option: add 2×3 min @ ~5:00–5:10/km mid-run","Cool-down walk 5 min"],note:"First optional tempo taste for Laura. Sub-30 5k runner — tempo pace around 4:50–5:00/km. Only do the faster efforts if feeling good."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 500m easy + 4×50m with 15 sec rest","Better rested = better swim","Full rest is always the right call if tired"],note:"Sunday option. More structured if energy is good."},
+  ]},
+  { phase:2, label:"Build", days:[
+    {name:"MON",type:"pt",items:["PM PT session","Request heavier load vs week 4","Progress all compound movements"],note:"Week 5 PT load should clearly exceed week 1–2."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit","Go for prescribed on barbell work","Push pace on cardio elements"],note:"Growing fitter every week. Trust the process."},
+    {name:"WED",type:"rest",items:["REST or optional swim","If swimming: 500m warm-up + 6×50m on 1:10 interval","Steady effort — not maximal","Great mid-week recovery between Tu and Thu CF"],note:"Wednesday swim works really well between the two CrossFit days."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit","Full effort WOD","Use the class energy — don't hold back"],note:"Mid-week push. Strong session."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Technique refinement on any movements flagged by coach","Still push conditioning"],note:"Friday intensity maintained."},
+    {name:"SAT",type:"run",items:["30–32 min Zone 2 run @ ~5:50–6:00/km","Easy and steady throughout"],note:"Building distance. Comfortable pace."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 500m relaxed + 6×50m easy","Good Sunday flush after heavy Saturday"],note:"Sunday swim optional. Legs will thank you for it."},
+  ]},
+  { phase:2, label:"Build", days:[
+    {name:"MON",type:"pt",items:["PM PT — week 6","Push hardest PT session so far","Discuss any weak areas to target"],note:"Midpoint. PT should be challenging you significantly."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit","Maximum effort WOD","Log score — this is a key benchmark week"],note:"Week 6. Push hard and record everything."},
+    {name:"WED",type:"rest",items:["REST or optional swim","If swimming: 400m warm-up + 8×50m on 1:05 interval","Moderate effort — 6/10","Legs will be sore from Mon/Tue — swim is lower impact, good option"],note:"Midpoint of programme. Swim on Wednesday is a great way to stay active without loading tired legs."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit — max effort","Go head-to-head with the class","Push the conditioning elements"],note:"High intensity. Full send."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Technique + intensity balance","Don't leave anything in the tank"],note:"Three sessions this week — all strong."},
+    {name:"SAT",type:"run",items:["32 min Zone 2 run @ ~5:50/km","Optional: 2×5 min @ ~5:00/km mid-run","Cool-down walk 5 min"],note:"Tempo option again. Sub-30 fitness means 5:00/km is comfortably hard — go for it if feeling strong."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 500m + 2×100m steady + 4×50m","More substantial Sunday option in Phase 2","Full rest perfectly fine too"],note:"Sunday swim getting slightly more structured as fitness builds."},
+  ]},
+  { phase:2, label:"Deload", days:[
+    {name:"MON",type:"pt",items:["PM PT — deload week","Communicate deload intent to trainer","Lighter loads, same movements"],note:"DELOAD. Discuss with PT — reduced intensity is the goal."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit — deload effort","Scale everything back 20–30%","Focus on movement quality"],note:"Deload. Go easy. Don't compete."},
+    {name:"WED",type:"rest",items:["REST or easy swim — perfect deload option","If swimming: 20–25 min easy laps only","No intervals, no timing — just float and move","Ideal deload day activity"],note:"Deload week — easy swim is perfect. Zero impact, active recovery."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit — light effort","No scoring pressure","Technical focus"],note:"Deload continues. Body is recovering."},
+    {name:"FRI",type:"CrossFit",items:["Light CrossFit session","Movement quality over load","Enjoy it"],note:"Easy Friday. Set up for Phase 3."},
+    {name:"SAT",type:"run",items:["20 min easy walk/jog @ very comfortable pace","No effort — just move"],note:"Deload run. Barely counts. That's the point."},
+    {name:"SUN",type:"rest",items:["Full rest recommended this week","If very keen: 15 min easy swim only","Deload means deload — don't undo it with a hard Sunday"],note:"Full rest preferred. Tiny easy swim only if restless. Phase 3 starts next week."},
+  ]},
+  { phase:3, label:"Finish", days:[
+    {name:"MON",type:"pt",items:["PM PT — Phase 3 begins","Tell trainer: final 3 weeks, you want to push peak","Request hardest sessions yet"],note:"Phase 3. Final block. PT should peak programming here."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit","Prescribed weight on everything — this is the time","Full WOD intensity"],note:"No scaling unless injury risk. Push it."},
+    {name:"WED",type:"rest",items:["REST or optional swim — Phase 3 version","If swimming: 500m warm-up + 8×50m on 1:05 + 2×100m steady","More structured now — treat it as an active session","Skip if legs/shoulders are wrecked from Mon/Tue"],note:"Phase 3 Wednesday swim is more purposeful. Good active recovery before two more CF days."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit — full send","Log score — compare to week 1 Thursday","Chase a PR"],note:"Week 8 Thu. Expect a clear improvement vs week 1."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Three strong sessions this week","Don't back off in week 8"],note:"Peak phase. Keep the foot down."},
+    {name:"SAT",type:"run",items:["33–35 min Zone 2 run @ ~5:45–6:00/km","Option: add a 5 min harder effort at ~4:50–5:00/km at the end","Cool-down walk"],note:"Strong Phase 3 run. You're fitter than week 1 — the same pace feels easier now."},
+    {name:"SUN",type:"rest",items:["REST or optional swim","If swimming: 600m easy + 4×100m on 2:00","Good aerobic top-up on non-running Sunday","Full rest also completely valid"],note:"Sunday swim growing in substance. Listen to the body — rest or swim depending on energy."},
+  ]},
+  { phase:3, label:"Finish", days:[
+    {name:"MON",type:"pt",items:["PM PT — week 9","Hardest PT session of the programme","Push every set to near failure"],note:"Penultimate week. Leave nothing."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit","Full prescribed","Chase your best WOD score of the programme"],note:"Week 9 — peak performance week."},
+    {name:"WED",type:"rest",items:["REST or swim","If swimming: 500m warm-up + 6×100m on 2:00","Solid mid-week aerobic session","Skip if body needs full recovery — that matters more"],note:"Week 9 Wednesday. High training week — rest may be better than swim. Body decides."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit — maximum effort","Full prescribed on all movements","Log score — compare to week 1"],note:"Final Thursday benchmark opportunity."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class","Strong session — penultimate Friday","No excuses"],note:"Week 9 Friday. Almost there."},
+    {name:"SAT",type:"run",items:["35 min Zone 2 run @ ~5:45/km","Confident, strong, easy effort","Note how different this feels vs week 1"],note:"Week 9 run. Sub-30 fitness means you're covering ~6km at easy pace now. Compare to week 1."},
+    {name:"SUN",type:"rest",items:["REST or light swim","If swimming: 400m easy only — no intervals","Final Sunday before the last week","Rest is probably the better call here"],note:"Penultimate Sunday. Go into week 10 fresh — rest is likely better than swim."},
+  ]},
+  { phase:3, label:"Finish", days:[
+    {name:"MON",type:"pt",items:["PM PT — FINAL WEEK","Give everything in this session","Thank your trainer — you've done the work"],note:"Last PT session of the programme. Make it count."},
+    {name:"TUE",type:"CrossFit",items:["PM CrossFit — final Tuesday","Push the WOD harder than any week before","Log score — this is the definitive result"],note:"Final Tuesday CrossFit. Record everything."},
+    {name:"WED",type:"rest",items:["REST or celebratory swim","If swimming: easy 400m — reflect on where you started","Or full rest to go into Thu/Fri fresh","Your call — you've earned the right to choose"],note:"Final Wednesday. Rest or a gentle swim. No wrong answer at this point."},
+    {name:"THU",type:"CrossFit",items:["PM CrossFit — Week 10 Thursday","Repeat a WOD from week 1 if possible — compare directly","Full effort, full send"],note:"The final benchmark. Compare week 10 to week 1."},
+    {name:"FRI",type:"CrossFit",items:["CrossFit class — FINAL SESSION","Give it absolutely everything","Celebrate with the class"],note:"Week 10 done. 10 weeks complete. Be proud."},
+    {name:"SAT",type:"run",items:["Celebratory run — 30–35 min at comfortable pace","Could attempt a timed 5k — see if you've improved","No pressure — enjoy every step","Reflect on 10 weeks of consistency"],note:"Final run. Option: time a 5k and see if you've improved on your sub-30 baseline."},
+    {name:"SUN",type:"rest",items:["Full rest — you're done","Optional: easy swim to celebrate and recover","10 weeks complete","Well done."],note:"10 weeks finished. Rest. Celebrate. Be proud of what you've built."},
+  ]},
+];
+
+// ══════════════════════════════════════════════════════════
+// LAURA MEALS
+// ══════════════════════════════════════════════════════════
+
+// ── PROTEIN BALL RECIPE (used every evening) ──────────────
+// 2 balls per serving: 80 kcal, 7g protein, 4g fibre
+// Base: 30g oats + 1 tbsp peanut butter + 1 scoop whey + 1 tbsp chia seeds + splash oat milk
+// Roll into balls, refrigerate. Batch Sunday + Wednesday.
+
+const lauraMealPhases = familyMealPhases;
+
+// ══════════════════════════════════════════════════════════
+// SHOPPING LISTS — WEEKLY (10 individual weeks)
+// Fresh produce ordered each Monday. Staples restocked as needed.
+// ══════════════════════════════════════════════════════════
+
+const shoppingLists = [
+  { label:"Week 1 — LIVE (already shopped)", theme:"Foundation · Italian & Moroccan", cats:[
+    {name:"Meat / Poultry — family", items:["Lean 5%-fat beef mince 750g (Mon ragu)","Chicken thighs (skin-off) × 8 (Tue stir-fry + Sat traybake)","Cod fillets × 4 (Wed)","Sirloin steak × 2 (200g each, Fri)","Lamb leg steaks × 4 (Sun stew)","Sea bass fillets × 2 (Thu)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Onions × 6","Garlic × 2 bulbs","Carrots × 1kg","Celery × 1 head","Courgettes × 4 (also adult noodles)","Tenderstem broccoli × 2 packs","Asparagus × 1 bunch","Cherry tomatoes × 2 punnets","Spinach 500g bag","Baby gem lettuce × 4","Sweet potatoes × 6","New potatoes 1kg","Lemons × 6","Fresh basil × 1","Fresh parsley × 1","Fresh mint × 1","Cucumber × 2","Red peppers × 3"]},
+    {name:"Specialty / store cupboard top-ups", items:["Harissa paste × 1 jar","Ras el hanout × 1 small jar","Preserved lemons × 1 small jar","Pitted green olives × 1 jar","Balsamic vinegar (good quality) × 1","Beef stock pots × 6","Chicken stock pots × 6","Fish stock × 1 carton"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 2", theme:"Thai & Greek", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken breast × 4 (Mon Thai green curry)","King prawns 600g raw (Tue Pad Thai-style)","Lean beef mince 600g (Wed Greek pastitsio-style)","Lamb kofta mix or lamb mince 600g (Thu kofta)","Cod fillets × 4 (Fri)","Chicken thighs × 8 (Sat lemon-oregano traybake)","Sirloin steak × 2 (Sun)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Pak choi × 4","Beansprouts × 1 bag","Spring onions × 2 bunches","Lemongrass × 1 stalk","Fresh ginger × 1 large knob","Lime × 6","Coriander × 2 bunches","Fresh basil × 1","Mint × 1","Cherry tomatoes × 2","Cucumber × 2","Romaine × 2","Red onion × 3","Garlic × 2 bulbs","Tenderstem × 2","Greek olives × 1 tub","Sweet potatoes × 4","Lemons × 6"]},
+    {name:"Specialty / store cupboard top-ups", items:["Thai green curry paste × 1","Tamari / soy sauce × 1","Fish sauce × 1 small","Coconut milk × 2 tins","Rice noodles × 1 pack","Feta 200g × 2","Greek dried oregano × 1","Tahini × 1 jar","Wholegrain orzo 500g"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 3", theme:"Tex-Mex & American BBQ", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken thighs × 8 (Mon fajitas + Sat)","Lean beef mince 600g (Wed chilli)","Skirt or bavette steak × 1 (400g, Fri)","Cod fillets × 4 (Tue tacos)","Lamb leg steaks × 4 (Thu)","Whole chicken × 1 (Sun roast)","Sirloin steak × 2 (Sat sharing)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Red + yellow + green peppers × 6 total","Red onion × 4","White onion × 2","Garlic × 2 bulbs","Avocado × 4","Lime × 6","Coriander × 2","Cherry tomatoes × 2","Romaine × 2","Sweetcorn × 4 cobs","Sweet potatoes × 6","Tenderstem × 2","Asparagus × 1","Iceberg or little gem × 2","Jalapeños × 1 small jar"]},
+    {name:"Specialty / store cupboard top-ups", items:["Fajita seasoning × 1","Smoked paprika × 1","Chipotle paste × 1 jar","Black beans × 2 tins","Kidney beans × 2 tins","Wholegrain wraps × 1 pack (kids)","Lo-carb wraps × 1 pack (adults)","Cheddar × 1 pack grated","Sour cream / crème fraîche 300ml"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 4", theme:"French & Mediterranean", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken thighs × 8 (Mon coq au vin-style + Sat)","Beef shin or chuck 800g (Wed bourguignon-style stew)","Sirloin steak × 2 (Fri)","Cod or hake × 4 (Tue Provençal)","Lamb shanks × 2 (Sun)","Sea bass × 2 (Thu)","King prawns 400g (Sat starter or pasta)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Shallots × 8","Mushrooms 500g (chestnut)","Carrots × 1kg","Leeks × 3","Celery × 1 head","Onions × 4","Garlic × 2 bulbs","Thyme × 2 bunches","Bay leaves × 1 small bag","Spinach 500g","Tenderstem × 2","Asparagus × 1","Cherry tomatoes × 2","Olives mixed × 1 tub","New potatoes 1kg","Sweet potato × 4","Lemons × 6","Parsley × 2"]},
+    {name:"Specialty / store cupboard top-ups", items:["Dijon mustard × 1 jar","Capers × 1 small jar","Anchovies × 1 small tin","Beef stock pots × 6","Tinned tomatoes × 4","Wholegrain tagliatelle 500g","Crème fraîche 300ml"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 5", theme:"Japanese & Korean", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken thighs × 8 (Mon teriyaki + Sat)","Sirloin steak × 2 (Fri Korean BBQ-style)","Cod fillets × 4 (Wed miso-glazed)","Tuna steaks × 2 (Tue seared)","King prawns 600g (Thu)","Beef stir-fry strips 500g (Sun bibimbap-style)","Lamb mince 400g (Sat Korean lamb lettuce wraps)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Pak choi × 4","Spring onions × 3 bunches","Beansprouts × 1","Cucumber × 3","Carrots × 1kg","Mushrooms shiitake × 1 pack","Mushrooms chestnut × 1 pack","Garlic × 2 bulbs","Ginger × 1 large","Lime × 4","Coriander × 2","Romaine × 2","Tenderstem × 2","Edamame frozen × 1 bag","Avocado × 3"]},
+    {name:"Specialty / store cupboard top-ups", items:["White miso paste × 1 jar","Tamari × 1 (top-up if low)","Mirin × 1 small bottle","Rice vinegar × 1","Sushi nori sheets × 1 pack","Gochujang × 1 small jar","Kimchi × 1 jar","Sushi-grade short-grain rice 500g","Sesame seeds (toasted) × 1 small bag"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 6", theme:"Spanish & Portuguese", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken thighs × 8 (Mon piri-piri + Sat)","King prawns 800g (Wed gambas + Fri)","Cod fillets × 4 (Tue bacalhau-style)","Sirloin steak × 2 (Sat)","Lamb chops × 6 (Sun)","Beef stew chunks 600g (Thu Spanish stew)","Chorizo × 1 ring (small — adult flavour)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Red peppers × 6","Tomatoes on the vine × 8","Onions red + white × 6 total","Garlic × 2 bulbs","Smoked + sweet paprika onions","Lemons × 6","Parsley × 2","Coriander × 1","New potatoes 1kg","Sweet potato × 4","Spinach 500g","Tenderstem × 2","Asparagus × 1","Olives mixed × 1 tub"]},
+    {name:"Specialty / store cupboard top-ups", items:["Smoked paprika (sweet + hot) × 1 each","Saffron × 1 small pack","Bomba or paella rice 500g","Tinned butterbeans × 2","Piri-piri sauce × 1 small bottle","Sherry vinegar × 1","Manchego cheese 200g"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 7", theme:"British classics — lightened", cats:[
+    {name:"Meat / Poultry — family", items:["Sirloin steak × 2 (Mon — quick steak + greens)","Chicken thighs × 8 (Tue + Sat)","Lean beef mince 600g (Wed cottage pie-style — sweet potato top)","Cod or haddock × 4 (Fri — baked fish + mash)","Lamb leg roasting joint × 1 (Sun roast)","Beef shin 600g (Thu slow stew)","Gammon steak × 2 (Sat hash) — OPTIONAL — confirm OK or sub for chicken","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Carrots × 1kg","Parsnips × 4","Swede × 1","Onions × 4","Leeks × 3","Celery × 1","Garlic × 2 bulbs","Cabbage savoy × 1","Tenderstem × 2","Cauliflower × 1","New potatoes 1.5kg","Sweet potato × 6","Watercress × 2 bags","Lemons × 4","Parsley × 1","Mint × 1","Mushrooms 400g"]},
+    {name:"Specialty / store cupboard top-ups", items:["Beef stock pots × 6","Worcestershire sauce × 1","Horseradish × 1 jar","Mint sauce × 1 jar","Wholegrain mustard × 1 jar","Yorkshire pudding mix × 1 (kids only — Sun roast)"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 8", theme:"Middle-Eastern", cats:[
+    {name:"Meat / Poultry — family", items:["Lamb mince 700g (Mon kofta + Wed)","Chicken thighs × 8 (Tue shawarma + Sat)","Lamb leg steaks × 4 (Sun)","Cod fillets × 4 (Thu — North African spiced)","Sirloin steak × 2 (Fri)","King prawns 500g (Sat)","Beef stew chunks 500g (Sat tagine)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Aubergine × 3","Courgettes × 4","Red peppers × 4","Tomatoes on the vine × 8","Cucumber × 3","Red onion × 4","Garlic × 2 bulbs","Lemons × 6","Limes × 2","Coriander × 2","Mint × 2","Parsley × 2","Dill × 1","Pomegranate × 2","Spinach 500g","Sweet potatoes × 4","Romaine × 2"]},
+    {name:"Specialty / store cupboard top-ups", items:["Tahini × 1 (top-up if low)","Pomegranate molasses × 1","Sumac × 1 small jar","Za'atar × 1 small jar","Ras el hanout × 1 (top-up)","Harissa × 1 (top-up)","Wholegrain pittas × 1 pack (kids)","Bulgur wheat 500g","Tinned chickpeas × 4"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 9", theme:"Modern European", cats:[
+    {name:"Meat / Poultry — family", items:["Chicken thighs × 8 (Mon + Sat)","Beef short rib or chuck 800g (Wed slow-cooked)","Sirloin steak × 2 (Fri)","Cod or hake × 4 (Tue)","Lamb rump × 2 (Sun)","King prawns 600g (Thu)","Sea bass × 2 (Sat)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Mushrooms wild mix 400g","Shallots × 6","Garlic × 2 bulbs","Carrots × 1kg","Celery × 1","Leeks × 3","Tenderstem × 2","Asparagus × 2 bunches","Spinach 500g","Watercress × 2 bags","Cherry tomatoes × 2","Lemons × 6","New potatoes 1kg","Sweet potato × 4","Celeriac × 1","Parsley × 2","Thyme × 1","Tarragon × 1"]},
+    {name:"Specialty / store cupboard top-ups", items:["Truffle paste or oil × 1 small (Fri treat)","Capers × 1","Anchovies × 1 small tin","Crème fraîche 300ml","Dijon × 1 (top-up)","Wholegrain tagliatelle 500g","Risotto rice 500g"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+  { label:"Week 10", theme:"FINALE · crowd-pleasers", cats:[
+    {name:"Meat / Poultry — family", items:["Sirloin or fillet steak × 2 (Fri — celebration steak)","Whole chicken × 1 (Sun final roast)","Chicken thighs × 8 (Mon + Sat)","Lean beef mince 700g (Wed family bolognese reprise)","King prawns 600g (Tue — favourite pasta)","Cod fillets × 4 (Thu)","Lamb shanks × 2 (Sat slow Sunday-style early)","(Always round up to next available pack size at Ocado)"]},
+    {name:"Produce + fresh herbs", items:["Onions × 6","Garlic × 2 bulbs","Carrots × 1kg","Celery × 1","Courgettes × 4","Tenderstem × 2","Asparagus × 2","Cherry tomatoes × 2","Spinach 500g","Watercress × 2","New potatoes 1.5kg","Sweet potato × 6","Lemons × 6","Basil × 2","Parsley × 2","Mint × 1","Cucumber × 2","Red peppers × 3"]},
+    {name:"Specialty / store cupboard top-ups", items:["Beef stock pots × 6","Chicken stock pots × 6","Tinned tomatoes × 4","Wholegrain pasta 500g (top-up)","Parmigiano Reggiano 200g","Balsamic glaze × 1","Yorkshire pudding mix × 1 (kids)","Horseradish × 1"]},
+    {name:"Eggs & Dairy", items:["Free-range eggs × 18","TOTAL / Fage authentic Greek yoghurt 5% × 1kg","TOTAL / Fage authentic Greek yoghurt 5% × 500g (top-up)","Whole milk × 4 pints (kids)","Semi-skimmed milk × 2 pints (adults/coffee)","Salted butter 250g","Mature cheddar block 250g","Parmigiano Reggiano 100g","Halloumi × 1 block"]},
+    {name:"Dry goods (top up as needed)", items:["Rolled porridge oats 1kg","Wholegrain pasta 500g","Quinoa 500g","Brown basmati rice 1kg","Tinned chopped tomatoes × 4","Tinned chickpeas × 2","Tinned cannellini or butter beans × 2","Tomato purée × 1 tube","Wholegrain flatbreads × 1 pack (kids)","Sourdough loaf × 1 (kids/weekend)"]},
+    {name:"Fresh herbs + condiments (top up — buy biggest value pack)", items:["Fresh rosemary × 1 large pack","Fresh thyme × 1 large pack","Bay leaves × 1 jar (if not in cupboard)","Black peppercorns — large grinder if low","Sea salt flakes — large box if low","Garlic granules + onion powder — top-up if low","Cumin + coriander seeds — top-up if low","Smoked + sweet paprika — top-up if low","Dried oregano + mixed Italian herbs — top-up if low","Chilli flakes — top-up if low","Stock pots (chicken + beef + veg) — pick largest tub for value","Dijon + wholegrain mustard — top-up if low","Worcestershire sauce — top-up if low","Tamari / soy — top-up if low","Cider vinegar + balsamic — top-up if low"]},
+    {name:"Vegetable backstop (top up — pick value sizes)", items:["Onions × 1kg net","Garlic × 3 bulbs","Carrots × 1kg","Celery × 1 head","Spring onions × 2 bunches","Leeks × 3","Mushrooms 500g (chestnut)","Spinach 500g bag","Kale × 1 bag","Tenderstem broccoli × 2 packs","Long-stem / regular broccoli × 1 head","Cauliflower × 1","Cabbage savoy × 1","Courgettes × 4","Aubergine × 2","Peppers mixed × 6","Tomatoes on the vine × 1kg","Cherry tomatoes × 2 punnets","Cucumber × 2","Avocado × 4 (ripe & ready)","Sweet potatoes × 1kg net (largest)","New potatoes × 1.5kg net","Lemons × 6","Limes × 4","Ginger × 1 large knob","Chilli × 1 small pack"]},
+    {name:"Kids — fruit, snacks, Frubes", items:["Bananas × 7 (Hugo + Isla daily)","Apples × 7 (school snack + dessert)","Pears × 4","Strawberries × 2 punnets","Blueberries × 2 punnets (also for adult breakfasts)","Grapes — large bunch (seedless)","Satsumas × 1 net","Frubes / yoghurt pouches × 12 (Petits Filous or organic equivalent)","Cheese cubes / Babybel × 1 pack","Wholegrain crackers × 1 box","Raisin mini-boxes × 1 pack"]},
+    {name:"Laura — protein balls weekly batch (Sun prep)", items:["Whey protein scoops (from existing tub — top up if low)","Rolled oats 500g (also for breakfasts)","Honey 1 small jar","Dark cocoa powder 1 small bag","(Almond/peanut butter — already on hand)","(Chia + flax seeds — already on hand)"]},
+    {name:"Pantry — already on hand, DO NOT REORDER", items:["Olive oil + EVOO + sesame oil + light cooking oil","Seeds: chia, flax, pumpkin, sunflower","Coconut flakes / desiccated coconut","Peanut butter + almond butter"]},
+  ]},
+];
+
+// ══════════════════════════════════════════════════════════
+// RENDER FUNCTIONS
+// ══════════════════════════════════════════════════════════
+
+const typeMap = {CrossFit:'CrossFit',Run:'run',Cycle:'cycle',swim:'swim',rest:'rest',pt:'pt'};
+const labelMap = {CrossFit:'CrossFit',Run:'Run',Cycle:'Cycle',swim:'Swim',rest:'Rest',pt:'PT'};
+const phaseColor = p => p===1?'var(--fire)':p===2?'var(--amber)':'var(--ice)';
+const phaseLabel = p => p===1?'Phase 1':p===2?'Phase 2':'Phase 3';
+const phaseForWeek = w => w<=3?1:w<=7?2:3;
+
+function renderTraining(weeks, selId, panelsId, person) {
+  const sel = document.getElementById(selId);
+  const panels = document.getElementById(panelsId);
+  weeks.forEach((week, i) => {
+    const wn = i+1;
+    const btn = document.createElement('button');
+    btn.className = 'week-btn'+(i===0?' active':'');
+    btn.textContent = `W${wn}`;
+    btn.onclick = () => {
+      sel.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      panels.querySelectorAll('.week-content').forEach(p=>p.classList.remove('active'));
+      document.getElementById(`${person}-tw-${wn}`).classList.add('active');
+    };
+    sel.appendChild(btn);
+
+    const panel = document.createElement('div');
+    panel.className = 'week-content'+(i===0?' active':'');
+    panel.id = `${person}-tw-${wn}`;
+    const deload = wn===7?' · DELOAD':'';
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:18px">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:26px">Week ${wn}</span>
+        <span style="font-family:'DM Mono',monospace;font-size:10px;color:${phaseColor(week.phase)};letter-spacing:2px">${phaseLabel(week.phase).toUpperCase()}${deload}${week.label?' — '+week.label.toUpperCase():''}</span>
+      </div>
+      <div class="days-grid">
+        ${week.days.map(d=>`
+          <div class="day-card">
+            <div class="day-header">
+              <div class="day-name">${d.name}</div>
+              <div class="day-type ${typeMap[d.type]||'rest'}">${labelMap[d.type]||'Rest'}</div>
+            </div>
+            <div class="day-body">
+              ${d.items.length>0
+                ?`<ul>${d.items.map(it=>`<li>${it}</li>`).join('')}</ul>${d.note?`<div class="note">${d.note}</div>`:''}`
+                :`<div class="rest-day"><span>${wn===7?'Deload rest — walk or stretch only':'Full rest. Sleep. Recover.'}</span></div>`}
+            </div>
+          </div>
+        `).join('')}
+      </div>`;
+    panels.appendChild(panel);
+  });
+}
+
+function renderMeals(phases, selId, panelsId, person, roseAccent) {
+  const sel = document.getElementById(selId);
+  const panels = document.getElementById(panelsId);
+  for (let i=1;i<=10;i++) {
+    const phase = phases[i] || phases[phaseForWeek(i)];
+    const btn = document.createElement('button');
+    btn.className = 'week-btn'+(i===1?' active':'');
+    btn.textContent = `W${i}`;
+    btn.onclick = ((_i)=>()=>{
+      sel.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      panels.querySelectorAll('.meal-week-content').forEach(p=>p.classList.remove('active'));
+      document.getElementById(`${person}-mw-${_i}`).classList.add('active');
+    })(i);
+    sel.appendChild(btn);
+
+    const accentColor = roseAccent ? 'var(--rose)' : 'var(--fire)';
+    const calClass = roseAccent ? 'rose' : '';
+
+    const panel = document.createElement('div');
+    panel.className = 'meal-week-content'+(i===1?' active':'');
+    panel.id = `${person}-mw-${i}`;
+    panel.innerHTML = `
+      <div class="calorie-banner">
+        <div class="cal-item"><div class="cal-val ${calClass}">${phase.cals}</div><div class="cal-label">Daily Cals</div></div>
+        <div class="cal-item"><div class="cal-val ${calClass}">${phase.protein}</div><div class="cal-label">Protein</div></div>
+        <div class="cal-item"><div class="cal-val ${calClass}">${phase.carbs}</div><div class="cal-label">Carbs</div></div>
+        <div class="cal-item"><div class="cal-val ${calClass}">${phase.fat}</div><div class="cal-label">Fat</div></div>
+        <div style="margin-left:auto;font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:1px">Week ${i} · ${phaseLabel(phaseForWeek(i))}</div>
+      </div>
+      <div class="meals-grid">
+        ${phase.days.map(d=>`
+          <div class="meal-day-card">
+            <div class="meal-day-header">${d.day}<span>${d.note}</span></div>
+            <div class="meal-list">
+              ${d.meals.map(m=>`
+                <div class="meal-item">
+                  <div class="meal-label ${calClass}">${m.label}</div>
+                  <div class="meal-desc">${m.desc}</div>
+                </div>`).join('')}
+            </div>
+          </div>`).join('')}
+      </div>`;
+    panels.appendChild(panel);
+  }
+}
+
+function renderShopping(selId, panelsId) {
+  const sel = document.getElementById(selId);
+  const panels = document.getElementById(panelsId);
+  shoppingLists.forEach((list, gi) => {
+    const wn = gi + 1;
+    const btn = document.createElement('button');
+    btn.className = 'week-btn'+(gi===0?' active':'');
+    btn.textContent = `W${wn}`;
+    btn.onclick = ((_gi)=>()=>{
+      sel.querySelectorAll('.week-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      panels.querySelectorAll('.shop-week-content').forEach(p=>p.classList.remove('active'));
+      document.getElementById(`shop-${_gi}`).classList.add('active');
+    })(gi);
+    sel.appendChild(btn);
+
+    const deloadBadge = wn===7?' <span style="font-family:\'DM Mono\',monospace;font-size:9px;background:var(--amber);color:#000;padding:2px 6px;border-radius:2px;letter-spacing:1px">DELOAD</span>':'';
+    const finalBadge = wn===10?' <span style="font-family:\'DM Mono\',monospace;font-size:9px;background:var(--ice);color:#000;padding:2px 6px;border-radius:2px;letter-spacing:1px">FINAL</span>':'';
+
+    const panel = document.createElement('div');
+    panel.className = 'shop-week-content'+(gi===0?' active':'');
+    panel.id = `shop-${gi}`;
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <span style="font-family:'Bebas Neue',sans-serif;font-size:26px">${list.label}</span>${deloadBadge}${finalBadge}
+      </div>
+      <div style="font-family:'DM Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:2px;margin-bottom:18px">ORDER SUNDAY EVENING · DELIVER MONDAY MORNING · Fresh produce for the week ahead</div>
+      <div class="shop-grid">
+        ${list.cats.map(cat=>`
+          <div class="shop-cat">
+            <h3>${cat.name}</h3>
+            <ul>${cat.items.map(it=>`<li>${it}</li>`).join('')}</ul>
+          </div>`).join('')}
+      </div>`;
+    panels.appendChild(panel);
+  });
+}
+
+// ── INIT ──
+renderTraining(jamesTraining, 'james-training-weeks', 'james-training-panels', 'james');
+renderMeals(jamesMealPhases, 'james-meal-weeks', 'james-meal-panels', 'james', false);
+renderShopping('james-shop-weeks', 'james-shop-panels');
+renderTraining(lauraTraining, 'laura-training-weeks', 'laura-training-panels', 'laura');
+renderMeals(lauraMealPhases, 'laura-meal-weeks', 'laura-meal-panels', 'laura', true);
+</script>
+</body>
+</html>
+
+{
+  "name": "10 Week Transformation",
+  "short_name": "10wk Plan",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0a0e1a",
+  "theme_color": "#0a0e1a",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
